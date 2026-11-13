@@ -6,9 +6,9 @@
 - [ ] `supabase/config.toml`: sign-up off, unused services off
 - [ ] Migration: tables + enums
 - [ ] Constraints: unique enrollment, `end > start`, no tutor overlap, 1 logbook/class/month, 1 entry/lesson
-- [ ] Functions: `enroll_in_class`, `mark_invoice_paid`, `void_invoice`, `submit_logbook`, `approve_logbook`, `request_changes`
+- [ ] Functions: `enroll_in_class`, `mark_invoice_paid`, `void_invoice`, `create_renewal_invoice`, `submit_logbook`, `approve_logbook`, `request_changes`
 - [ ] Triggers: entry only for ended lesson, approved logbook read-only
-- [ ] Views: `student_hour_balance`, `class_financials`
+- [ ] Views: `student_hour_balance` (counted from `paid_at`), `class_financials`, `class_catalogue`
 - [ ] RLS for every table
 - [ ] `seed.sql`: 1 admin, 2 tutors, 3 students, 1 class (capacity 2)
 - [ ] Generate TypeScript types
@@ -27,8 +27,8 @@
 - [ ] Dashboard: unpaid invoices, active students, lessons this month, margin
 - [ ] "Needs your attention" list
 - [ ] Class profitability table
-- [ ] Classes: list, create, edit (rates, capacity, tutor)
-- [ ] Students: enrollment status, hours bought / used / left
+- [ ] Classes: list, create, edit (rates, capacity, tutor, package hours)
+- [ ] Students: enrollment status, hours bought / used / left, issue renewal invoice
 - [ ] Invoices: filter, mark paid, void with reason
 - [ ] Schedules: all lessons per month
 - [ ] Logbook review: entries, earnings preview, approve, request changes
@@ -37,7 +37,7 @@
 
 - [ ] Schedule: next lesson, monthly list
 - [ ] Schedule lesson (overlap check, WIB)
-- [ ] Cancel lesson with reason
+- [ ] Cancel lesson with reason (before it starts)
 - [ ] Logbook: write / edit entries for ended lessons
 - [ ] Finalise and submit; fix after changes requested
 - [ ] Earnings: earned, waiting for approval, per lesson (no student rates)

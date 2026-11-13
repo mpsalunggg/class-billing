@@ -101,13 +101,14 @@ erDiagram
   profiles ||--o{ enrollments : "student"
   classes  ||--|| class_pricing : "has"
   classes  ||--o{ enrollments : "has"
-  enrollments ||--|| invoices : "billed by"
+  enrollments ||--o{ invoices : "billed by"
   classes  ||--o{ lessons : "schedules"
   profiles ||--o{ lessons : "taught by"
   classes  ||--o{ logbooks : "one per month"
   logbooks ||--o{ logbook_entries : "contains"
   lessons  ||--o| logbook_entries : "described by"
   lessons  ||--o| tutor_earnings : "earns"
+  profiles ||--o{ tutor_earnings : "paid to"
 
   auth_users {
     uuid id PK
@@ -125,6 +126,7 @@ erDiagram
     int capacity "CHECK > 0"
     uuid tutor_id FK
     numeric tutor_rate "per hour"
+    numeric package_hours "hours per invoice, e.g. 12"
   }
   class_pricing {
     uuid class_id PK
@@ -133,7 +135,7 @@ erDiagram
   enrollments {
     uuid id PK
     uuid class_id FK
-    uuid student_id FK
+    uuid student_id FK "UNIQUE with class_id"
     enum status "pending | active | cancelled"
   }
   invoices {
@@ -145,6 +147,9 @@ erDiagram
     enum status "unpaid | paid | void"
     timestamptz paid_at
     uuid paid_by FK
+    bigint number "identity, shown as INV-0001"
+    timestamptz created_at "issued"
+    text void_reason
   }
   lessons {
     uuid id PK
@@ -153,11 +158,12 @@ erDiagram
     timestamptz start_at
     timestamptz end_at
     enum status "scheduled | cancelled"
+    text cancel_reason
   }
   logbooks {
     uuid id PK
     uuid class_id FK
-    date month "first day, WIB"
+    date month "first day, WIB, UNIQUE with class_id"
     enum status "draft | submitted | changes_requested | approved"
     text review_note
   }
@@ -182,7 +188,7 @@ erDiagram
 
 Two numbers are calculated rather than stored, so they can't fall out of sync:
 
-- **Hours left per student** (`student_hour_balance` view): hours bought on paid invoices, minus the hours of finished, non-cancelled lessons since the student enrolled.
+- **Hours left per student** (`student_hour_balance` view): hours bought on paid invoices, minus the hours of finished, non-cancelled lessons since their invoice was paid.
 - **Class margin** (`class_financials` view): what students paid, minus what the tutor earned.
 
 ## Where business rules live, and why
@@ -200,11 +206,14 @@ Our rule of thumb: if breaking a rule would lose money or leak data, the databas
 | One entry per finished lesson | `UNIQUE (lesson_id)`, plus a trigger that checks the lesson has ended, isn't cancelled, and matches the logbook's class and month | Constraint + trigger |
 | Only admins approve; approved logbooks are read-only | `approve_logbook()` checks the role. A trigger blocks edits and deletes on approved logbooks and their entries. | Function + trigger |
 | Earnings counted once | `approve_logbook()` inserts into `tutor_earnings` with `ON CONFLICT (lesson_id) DO NOTHING`, using the rate at approval time | Function + `UNIQUE` |
-| Students see only paid classes; tutors only their own | RLS on `classes`, `lessons`, `enrollments`, `invoices` | RLS |
+| Students see a class's schedule only after paying; tutors only their own classes | RLS on `lessons`, `enrollments`, `invoices` | RLS |
+| Students can browse classes before enrolling | `class_catalogue` view: name, tutor name, seats left, package hours and package price (`package_hours × student_rate`). No tutor rate, and tutors can't query it. | View |
 | Students can't see logbooks until approved | RLS returns only approved logbooks, and only for classes the student has paid for | RLS |
 | Only the admin and that tutor see earnings | RLS on `tutor_earnings` | RLS |
 | Tutors never see student rates | `student_rate` sits in `class_pricing`, which only admins can read. Students see the rate copied onto their own invoice. | Separate table + RLS |
 | Only admins mark invoices Paid (simulated) | `mark_invoice_paid()` checks the role and records `paid_at` and `paid_by` | Function |
+| Only admins void; a reason is required | `void_invoice()` checks the role and requires `void_reason` | Function |
+| Renewal invoice for an existing enrollment | `create_renewal_invoice()`, admin only, uses the current `package_hours` and student rate | Function |
 
 **Why not put the rules only in NestJS?** Supabase exposes every table through its own REST API, so a check that lives only in NestJS can be skipped. App-level checks also break under concurrent requests, for example two students taking the last seat at once. Database constraints are atomic and apply no matter how the data arrives.
 

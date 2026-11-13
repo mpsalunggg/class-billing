@@ -48,7 +48,7 @@
           <div class="card stats">
             <div class="stat"><div class="label">Unpaid invoices</div><div class="value">Rp1.800.000</div><div class="meta">1 invoice, oldest 2 days</div></div>
             <div class="stat"><div class="label">Active students</div><div class="value">1 <span class="muted" style="font-size:16px">of 2 seats</span></div><div class="meta">1 waiting for payment</div></div>
-            <div class="stat"><div class="label">Lessons this month</div><div class="value">4 <span class="muted" style="font-size:16px">/ 8</span></div><div class="meta">6 hours taught</div></div>
+            <div class="stat"><div class="label">Lessons this month</div><div class="value">4 <span class="muted" style="font-size:16px">/ 7</span></div><div class="meta">6 hours taught</div></div>
             <div class="stat"><div class="label">Margin to date</div><div class="value">Rp600.000</div><div class="meta">Paid in minus tutor earnings</div></div>
           </div>
 
@@ -58,7 +58,7 @@
               <div class="list">
                 <div class="list-item">
                   <div class="list-icon gold"><svg class="i"><use href="#i-clipboard"/></svg></div>
-                  <div class="grow"><div class="strong">October logbook submitted</div><div class="xs muted">English Conversation Group A, by Budi Santoso, 2 Nov</div></div>
+                  <div class="grow"><div class="strong">October logbook submitted</div><div class="xs muted">English Conversation Group A, by Budi Santoso</div></div>
                   <a class="btn btn-outline btn-sm" href="#logbooks">Review</a>
                 </div>
                 <div class="list-item">
@@ -126,7 +126,7 @@
           <table>
             <thead><tr><th>Student</th><th>Class</th><th>Enrollment</th><th class="num">Bought</th><th class="num">Used</th><th class="num">Left</th></tr></thead>
             <tbody>
-              <tr><td><span class="strong">Ayu Lestari</span><span class="sub">student1@stargeneration.test</span></td><td>English Conversation Group A</td><td><span class="badge badge-success">Active</span></td><td class="num">12 h</td><td class="num">7.5 h</td><td class="num"><span class="badge badge-warning">4.5 h</span></td></tr>
+              <tr><td><span class="strong">Ayu Lestari</span><span class="sub">student1@stargeneration.test</span></td><td>English Conversation Group A</td><td><span class="badge badge-success">Active</span></td><td class="num">12 h</td><td class="num">7.5 h</td><td class="num"><span class="badge badge-warning">4.5 h</span> <button class="btn btn-ghost btn-sm">Issue renewal</button></td></tr>
               <tr><td><span class="strong">Rizky Pratama</span><span class="sub">student2@stargeneration.test</span></td><td>English Conversation Group A</td><td><span class="badge badge-warning">Pending payment</span></td><td class="num">0 h</td><td class="num">0 h</td><td class="num muted">Starts after payment</td></tr>
               <tr class="is-muted"><td><span class="strong">Dewi Anggraini</span><span class="sub">student3@stargeneration.test</span></td><td>Not enrolled</td><td><span class="badge">None</span></td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
             </tbody>
@@ -192,6 +192,7 @@
               <tr><td>Tue, 17 Nov</td><td class="num">16:00 – 17:30</td><td>English Conversation Group A</td><td>Budi Santoso</td><td class="num">1.5</td><td><span class="badge">Scheduled</span></td><td class="muted">After the lesson</td></tr>
               <tr class="is-muted"><td>Thu, 19 Nov</td><td class="num">16:00 – 17:30</td><td>English Conversation Group A</td><td>Budi Santoso</td><td class="num"><s>1.5</s></td><td><span class="badge badge-danger">Cancelled</span></td><td>Not counted</td></tr>
               <tr><td>Sat, 21 Nov</td><td class="num">09:00 – 10:30</td><td>English Conversation Group A</td><td>Budi Santoso</td><td class="num">1.5</td><td><span class="badge">Scheduled</span></td><td class="muted">Make-up for 19 Nov</td></tr>
+              <tr><td>Tue, 24 Nov</td><td class="num">16:00 – 17:30</td><td>English Conversation Group A</td><td>Budi Santoso</td><td class="num">1.5</td><td><span class="badge">Scheduled</span></td><td class="muted">After the lesson</td></tr>
             </tbody>
           </table>
         </div>
@@ -202,7 +203,7 @@
         <div class="page-head">
           <div>
             <h1>October 2026 logbook</h1>
-            <p>English Conversation Group A, by Budi Santoso. Submitted 2 Nov, 10:41 WIB.</p>
+            <p>English Conversation Group A, by Budi Santoso.</p>
           </div>
           <span class="badge badge-warning">Waiting for review</span>
         </div>
@@ -215,7 +216,7 @@
               <div class="entry-grid">
                 <div><h4>Topic</h4><p>Introducing yourself at school</p></div>
                 <div><h4>Activities</h4><p>Pair interviews, then each student introduced their partner to the group.</p></div>
-                <div><h4>Tutor observation</h4><p>Both students were confident with names and hobbies; past tense still shaky.</p></div>
+                <div><h4>Tutor observation</h4><p>The group was confident with names and hobbies; past tense still shaky.</p></div>
                 <div><h4>Future recommendation</h4><p>Short daily practice: describe yesterday in three sentences.</p></div>
               </div>
             </article>
@@ -313,7 +314,7 @@
 <dialog id="dlg-paid" aria-labelledby="dlg-paid-t">
   <div class="dialog-head"><h2 id="dlg-paid-t">Mark INV-0002 as paid?</h2><p>Rizky Pratama, Rp1.800.000. Rizky gets access to the class schedule and approved logbooks straight away.</p></div>
   <div class="dialog-body">
-    <div class="field"><label for="p-ref">Payment reference</label><input id="p-ref" class="input" placeholder="e.g. BCA transfer 11/11" /><span class="hint">Recorded with your name and the time.</span></div>
+    <p class="hint">Recorded with your name and the time.</p>
   </div>
   <div class="dialog-foot"><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-success" data-close>Mark paid</button></div>
 </dialog>
