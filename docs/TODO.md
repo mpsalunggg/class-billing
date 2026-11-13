@@ -2,8 +2,8 @@
 
 ## 1. Setup & database
 
-- [ ] Root `package.json` + Supabase CLI (`setup`, `dev`, `db:reset`, `db:stop`)
-- [ ] `supabase/config.toml`: sign-up off, unused services off
+- [x] Root `package.json` + Supabase CLI (`setup`, `dev`, `db:reset`, `db:stop`)
+- [x] `supabase/config.toml`: sign-up off, unused services off
 - [ ] Migration: tables + enums
 - [ ] Constraints: unique enrollment, `end > start`, no tutor overlap, 1 logbook/class/month, 1 entry/lesson
 - [ ] Functions: `enroll_in_class`, `mark_invoice_paid`, `void_invoice`, `create_renewal_invoice`, `submit_logbook`, `approve_logbook`, `request_changes`
