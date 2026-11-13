@@ -1,0 +1,250 @@
+# Architecture
+
+Group Class Enrollment & Billing gives admins, tutors and students their own view of the same group classes. All three roles share one Supabase PostgreSQL database.
+
+## System overview
+
+```mermaid
+flowchart LR
+  subgraph HOST["Host machine (pnpm dev)"]
+    FE["frontend<br/>React + Vite + Tailwind + shadcn<br/>:5173"]
+    API["backend<br/>NestJS (Node.js)<br/>:3000"]
+  end
+
+  subgraph DOCKER["Docker (started by supabase start)"]
+    KONG["Kong API gateway<br/>:54321"]
+    AUTH["GoTrue<br/>Supabase Auth"]
+    REST["PostgREST<br/>REST + RPC"]
+    DB[("PostgreSQL :54322<br/>constraints · RLS · functions")]
+    STUDIO["Studio :54323"]
+  end
+
+  FE -- "sign in: email + password" --> KONG
+  FE -- "REST + Bearer JWT" --> API
+  API -- "verify JWT, query as the user" --> KONG
+  KONG --> AUTH
+  KONG --> REST
+  AUTH --> DB
+  REST -- "RLS applies" --> DB
+  STUDIO --> DB
+```
+
+| Folder | What it does |
+|---|---|
+| `frontend/` | The role-based UI. It talks to Supabase Auth only to sign in. Everything else goes through the API. |
+| `backend/` | Checks the JWT and the user's role, validates input and builds responses such as the earnings preview. It queries the database with the user's own token, so RLS still applies. |
+| `supabase/` | `config.toml` (sign-ups turned off), `migrations/` (tables, constraints, RLS, functions) and `seed.sql` (1 admin, 2 tutors, 3 students and one class with capacity 2). See [Running locally](#running-locally-docker). |
+| `package.json` (root) | Holds the Supabase CLI as a dev dependency and the `setup`, `dev` and `db:*` scripts. |
+
+## Running locally (Docker)
+
+Supabase is made of about eight services: Postgres, Auth, the REST layer, an API gateway, Studio and a few more. The Supabase CLI starts them as Docker containers, so we don't maintain our own `docker-compose.yml`. Frontend and backend run directly on the host, which keeps hot reload fast.
+
+| Port | Service | Runs in |
+|---|---|---|
+| 5173 | Frontend (Vite) | Host |
+| 3000 | Backend API (NestJS) | Host |
+| 54321 | Supabase API: Auth (`/auth/v1`) and REST (`/rest/v1`) behind Kong | Docker |
+| 54322 | PostgreSQL | Docker |
+| 54323 | Supabase Studio, a web UI to browse tables and users | Docker |
+
+Services we don't use (email testing, Storage, Realtime, Edge Functions) are turned off in `config.toml`, so they don't start.
+
+The whole lifecycle is four commands:
+
+```bash
+pnpm setup      # start the containers, run migrations + seed.sql, write .env files
+pnpm dev        # start frontend and backend
+pnpm db:reset   # drop everything and rebuild from migrations + seed
+pnpm db:stop    # stop the containers
+```
+
+We chose this over a hosted Supabase project for three reasons. Nobody needs a Supabase account or a free project slot. The URL and keys are the same on every machine, so `.env` can be generated instead of copied by hand. And the database is always rebuilt from the SQL in the repo, so a reviewer runs exactly the schema we committed.
+
+You need Node, pnpm and Docker Desktop (running) on the machine. Nothing else.
+
+## Authentication
+
+Users sign in with email and password through Supabase Auth. There is no sign-up screen, and sign-ups are disabled in `config.toml`. Every account comes from the seed.
+
+Supabase keeps credentials in its own `auth.users` table. The email is stored there, and the password is stored only as a bcrypt hash (`encrypted_password`). Our code never stores or reads passwords.
+
+Each user has one row in `profiles` with the same `id`. It holds the name and the role. We read the role from `profiles`, not from the user's metadata, because users can edit their own metadata but cannot edit `profiles.role`.
+
+We don't use usernames. Supabase signs users in by email, and the brief doesn't ask for usernames. Adding them would mean an extra lookup before every login.
+
+The sign-in flow:
+
+1. The frontend calls `signInWithPassword` and gets back a JWT.
+2. Every API request sends that JWT as `Authorization: Bearer <token>`.
+3. `SupabaseAuthGuard` verifies the token, and `RolesGuard` loads the role from `profiles` and checks it against the route.
+
+### Seeded accounts (local only)
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@stargeneration.test` | `password123` |
+| Tutor | `tutor1@stargeneration.test` | `password123` |
+| Tutor | `tutor2@stargeneration.test` | `password123` |
+| Student | `student1@stargeneration.test` | `password123` |
+| Student | `student2@stargeneration.test` | `password123` |
+| Student | `student3@stargeneration.test` | `password123` |
+
+The seed also creates one class with a capacity of 2, taught by Tutor 1. `seed.sql` inserts the accounts straight into `auth.users` and `auth.identities`, hashing passwords with `crypt('password123', gen_salt('bf'))`, so they work right after `supabase db reset`.
+
+## Data model
+
+```mermaid
+erDiagram
+  auth_users ||--|| profiles : "has profile"
+  profiles ||--o{ classes : "tutors"
+  profiles ||--o{ enrollments : "student"
+  classes  ||--|| class_pricing : "has"
+  classes  ||--o{ enrollments : "has"
+  enrollments ||--|| invoices : "billed by"
+  classes  ||--o{ lessons : "schedules"
+  profiles ||--o{ lessons : "taught by"
+  classes  ||--o{ logbooks : "one per month"
+  logbooks ||--o{ logbook_entries : "contains"
+  lessons  ||--o| logbook_entries : "described by"
+  lessons  ||--o| tutor_earnings : "earns"
+
+  auth_users {
+    uuid id PK
+    text email "UNIQUE, used to sign in"
+    text encrypted_password "bcrypt, managed by Supabase"
+  }
+  profiles {
+    uuid id PK "= auth.users.id"
+    text full_name
+    enum role "admin | tutor | student"
+  }
+  classes {
+    uuid id PK
+    text name
+    int capacity "CHECK > 0"
+    uuid tutor_id FK
+    numeric tutor_rate "per hour"
+  }
+  class_pricing {
+    uuid class_id PK
+    numeric student_rate "per hour, admin-only"
+  }
+  enrollments {
+    uuid id PK
+    uuid class_id FK
+    uuid student_id FK
+    enum status "pending | active | cancelled"
+  }
+  invoices {
+    uuid id PK
+    uuid enrollment_id FK
+    numeric hours "package size"
+    numeric rate_snapshot
+    numeric amount
+    enum status "unpaid | paid | void"
+    timestamptz paid_at
+    uuid paid_by FK
+  }
+  lessons {
+    uuid id PK
+    uuid class_id FK
+    uuid tutor_id FK "who taught it"
+    timestamptz start_at
+    timestamptz end_at
+    enum status "scheduled | cancelled"
+  }
+  logbooks {
+    uuid id PK
+    uuid class_id FK
+    date month "first day, WIB"
+    enum status "draft | submitted | changes_requested | approved"
+    text review_note
+  }
+  logbook_entries {
+    uuid id PK
+    uuid logbook_id FK
+    uuid lesson_id FK "UNIQUE"
+    text topic
+    text activities
+    text tutor_observation
+    text future_recommendation
+  }
+  tutor_earnings {
+    uuid id PK
+    uuid lesson_id FK "UNIQUE"
+    uuid tutor_id FK
+    numeric hours
+    numeric rate_snapshot
+    numeric amount
+  }
+```
+
+Two numbers are calculated rather than stored, so they can't fall out of sync:
+
+- **Hours left per student** (`student_hour_balance` view): hours bought on paid invoices, minus the hours of finished, non-cancelled lessons since the student enrolled.
+- **Class margin** (`class_financials` view): what students paid, minus what the tutor earned.
+
+## Where business rules live, and why
+
+Our rule of thumb: if breaking a rule would lose money or leak data, the database enforces it. Then a bug in the API, or someone calling Supabase's REST API directly, still can't get around it. NestJS adds role checks and clear error messages on top, but it is never the only guard.
+
+| Rule | How | Where |
+|---|---|---|
+| No duplicate enrollment | `UNIQUE (class_id, student_id)` | Constraint |
+| Capacity not exceeded | `enroll_in_class()` locks the class row (`FOR UPDATE`), counts active and pending enrollments, then inserts. Two requests can't both take the last seat. | Function |
+| Lesson ends after it starts | `CHECK (end_at > start_at)` | Constraint |
+| A tutor's lessons don't overlap | `EXCLUDE USING gist (tutor_id WITH =, tstzrange(start_at, end_at) WITH &&) WHERE (status <> 'cancelled')` | Constraint (`btree_gist`) |
+| Times are in WIB | Stored as `timestamptz`. The month is worked out with `AT TIME ZONE 'Asia/Jakarta'`, and the UI shows and accepts WIB. | DB + UI |
+| One logbook per class per month | `UNIQUE (class_id, month)` | Constraint |
+| One entry per finished lesson | `UNIQUE (lesson_id)`, plus a trigger that checks the lesson has ended, isn't cancelled, and matches the logbook's class and month | Constraint + trigger |
+| Only admins approve; approved logbooks are read-only | `approve_logbook()` checks the role. A trigger blocks edits and deletes on approved logbooks and their entries. | Function + trigger |
+| Earnings counted once | `approve_logbook()` inserts into `tutor_earnings` with `ON CONFLICT (lesson_id) DO NOTHING`, using the rate at approval time | Function + `UNIQUE` |
+| Students see only paid classes; tutors only their own | RLS on `classes`, `lessons`, `enrollments`, `invoices` | RLS |
+| Students can't see logbooks until approved | RLS returns only approved logbooks, and only for classes the student has paid for | RLS |
+| Only the admin and that tutor see earnings | RLS on `tutor_earnings` | RLS |
+| Tutors never see student rates | `student_rate` sits in `class_pricing`, which only admins can read. Students see the rate copied onto their own invoice. | Separate table + RLS |
+| Only admins mark invoices Paid (simulated) | `mark_invoice_paid()` checks the role and records `paid_at` and `paid_by` | Function |
+
+**Why not put the rules only in NestJS?** Supabase exposes every table through its own REST API, so a check that lives only in NestJS can be skipped. App-level checks also break under concurrent requests, for example two students taking the last seat at once. Database constraints are atomic and apply no matter how the data arrives.
+
+**Then why have NestJS at all?** It validates requests, guards routes by role, returns consistent errors, and builds the views the UI needs, such as the earnings preview before approval and the admin's overview of students, invoices, schedules and logbooks. It also keeps SQL out of the frontend.
+
+## Backend structure (`backend/src`)
+
+Each module follows `controller → service → Supabase`. Input is validated with Zod schemas through `StandardSchemaValidationPipe`.
+
+```
+auth/        SupabaseAuthGuard (verify JWT), RolesGuard, @CurrentUser()
+supabase/    per-request client created with the user's access token
+classes/     admin CRUD, open-class catalogue for students
+enrollments/ enroll (calls enroll_in_class), list
+invoices/    list, mark paid / void (admin)
+lessons/     schedule, cancel (tutor)
+logbooks/    entries, submit (tutor); preview earnings, approve, request changes (admin)
+earnings/    per-lesson and total (tutor, admin)
+```
+
+## Design system (`frontend/src`)
+
+The Star Generation colours are mapped onto shadcn's CSS variables in `index.css`. Components use names like `bg-primary` and `text-muted-foreground` instead of hex codes, so changing the brand means editing one file.
+
+| Brand token | Value | shadcn variable |
+|---|---|---|
+| Navy | `#2F3F5F` | `--primary`, `--foreground`, `--sidebar` |
+| Gold | `#F1C019` | `--accent`, `--ring`, active nav item |
+| Surface | `#FAFDFF` | `--background`, `--card` |
+| Cloud | `#E0E2E7` / `#6E7585` | `--border`, `--input` / `--muted-foreground` |
+| Status | `#0AB848` / `#FF2819` | `--success` (custom) / `--destructive` |
+| Type & shape | DM Sans, 6px | `--font-sans`, `--radius: 6px` |
+
+```
+components/ui/      shadcn primitives (Button, Card, Table, Dialog, Badge, ...), styled only through tokens
+components/shared/  domain pieces: StatusBadge, Money (IDR), WibDateTime, HoursRemaining, EmptyState
+features/admin/     classes, students, invoices, schedules, logbook review
+features/tutor/     schedule, logbook editor, earnings
+features/student/   catalogue, my classes, invoices, approved logbooks
+lib/                API client (adds the Bearer token), IDR and WIB formatters, Supabase auth client
+```
+
+Routes are grouped by role behind a guard that reads the role from `profiles`. Each role has its own sidebar, so nobody sees links to pages they can't open.

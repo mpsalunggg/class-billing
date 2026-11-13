@@ -1,0 +1,58 @@
+# TODO
+
+## 1. Setup & database
+
+- [ ] Root `package.json` + Supabase CLI (`setup`, `dev`, `db:reset`, `db:stop`)
+- [ ] `supabase/config.toml`: sign-up off, unused services off
+- [ ] Migration: tables + enums
+- [ ] Constraints: unique enrollment, `end > start`, no tutor overlap, 1 logbook/class/month, 1 entry/lesson
+- [ ] Functions: `enroll_in_class`, `mark_invoice_paid`, `void_invoice`, `submit_logbook`, `approve_logbook`, `request_changes`
+- [ ] Triggers: entry only for ended lesson, approved logbook read-only
+- [ ] Views: `student_hour_balance`, `class_financials`
+- [ ] RLS for every table
+- [ ] `seed.sql`: 1 admin, 2 tutors, 3 students, 1 class (capacity 2)
+- [ ] Generate TypeScript types
+
+## 2. Auth & layout
+
+- [ ] Login page (email + password, error message, no sign-up)
+- [ ] NestJS `SupabaseAuthGuard` + `RolesGuard`
+- [ ] Route guard per role + redirect after login
+- [ ] Star Generation theme tokens (Navy, Gold, DM Sans, 6px)
+- [ ] Sidebar layout per role, user info, sign out
+- [ ] Shared components: `StatusBadge`, `Money`, `WibDateTime`, `EmptyState`
+
+## 3. Admin
+
+- [ ] Dashboard: unpaid invoices, active students, lessons this month, margin
+- [ ] "Needs your attention" list
+- [ ] Class profitability table
+- [ ] Classes: list, create, edit (rates, capacity, tutor)
+- [ ] Students: enrollment status, hours bought / used / left
+- [ ] Invoices: filter, mark paid, void with reason
+- [ ] Schedules: all lessons per month
+- [ ] Logbook review: entries, earnings preview, approve, request changes
+
+## 4. Tutor
+
+- [ ] Schedule: next lesson, monthly list
+- [ ] Schedule lesson (overlap check, WIB)
+- [ ] Cancel lesson with reason
+- [ ] Logbook: write / edit entries for ended lessons
+- [ ] Finalise and submit; fix after changes requested
+- [ ] Earnings: earned, waiting for approval, per lesson (no student rates)
+
+## 5. Student
+
+- [ ] Find a class: seats left, price, enroll → invoice
+- [ ] Full class: enroll disabled
+- [ ] My class (unpaid): seat reserved, waiting for payment
+- [ ] My class (paid): hours left, upcoming lessons
+- [ ] Approved logbooks only
+- [ ] Invoices list
+
+## 6. Submission
+
+- [ ] `README.md`: setup from fresh clone + seeded logins
+- [ ] `ARCHITECTURE.md` matches the final code
+- [ ] `DECISIONS.md`: 5 open decisions, improvements, next day
