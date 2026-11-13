@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student | Star Generation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    body[data-state="paid"] .only-unpaid,
+    body[data-state="unpaid"] .only-paid { display: none !important; }
+  </style>
+</head>
+<body data-state="paid">
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="i"><use href="#i-star"/></svg></div>
+      <div><div class="brand-name">Star Generation</div><div class="brand-role">Student</div></div>
+    </div>
+    <nav class="nav" aria-label="Student">
+      <a href="#my-class"><svg class="i"><use href="#i-home"/></svg>My class</a>
+      <a href="#catalogue"><svg class="i"><use href="#i-grid"/></svg>Find a class</a>
+      <a href="#invoices"><svg class="i"><use href="#i-receipt"/></svg>Invoices<span class="count only-unpaid">1</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="avatar only-paid">AL</div><div class="avatar only-unpaid">RP</div>
+      <div class="who"><span class="only-paid" style="color:#fff;font-size:13px">Ayu Lestari</span><span class="only-unpaid" style="color:#fff;font-size:13px">Rizky Pratama</span><span class="only-paid">student1@stargeneration.test</span><span class="only-unpaid">student2@stargeneration.test</span></div>
+      <a href="login.html" aria-label="Sign out"><svg class="i"><use href="#i-logout"/></svg></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-ghost btn-sm menu-btn" data-toggle-nav aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <span class="crumb">Student</span><span class="crumb">/</span><strong data-page-title></strong>
+      <label class="mock-switch"><span>Mockup: view as</span>
+        <select class="select" style="width:auto;min-height:30px;padding:4px 8px" data-state-switch>
+          <option value="paid">Ayu (paid)</option>
+          <option value="unpaid">Rizky (unpaid)</option>
+        </select>
+      </label>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ My class ============ -->
+      <section data-page="my-class" data-title="My class">
+        <div class="page-head">
+          <div><h1>English Conversation Group A</h1><p>With Budi Santoso, Tuesdays and Thursdays, 16:00 – 17:30 WIB.</p></div>
+          <span class="badge badge-success only-paid">Paid</span>
+          <span class="badge badge-warning only-unpaid">Waiting for payment</span>
+        </div>
+
+        <!-- Unpaid: locked -->
+        <div class="card locked only-unpaid">
+          <div class="lock"><svg class="i i-lg"><use href="#i-lock"/></svg></div>
+          <h2>Your seat is reserved</h2>
+          <p>Schedule and logbooks open once invoice INV-0002 (Rp1.800.000) is paid. The admin confirms payments, usually within one working day.</p>
+          <a class="btn" href="#invoices">View invoice</a>
+        </div>
+
+        <!-- Paid -->
+        <div class="stack only-paid">
+          <div class="card">
+            <div class="card-body">
+              <div class="row-between">
+                <div class="hours">
+                  <div><div class="small muted">Hours left in your package</div><div class="big">4.5<small>of 12 h</small></div></div>
+                  <p class="small muted" style="max-width:34ch">About 3 more lessons, through Tue, 24 Nov. Ask the admin to renew so lessons aren't interrupted.</p>
+                </div>
+              </div>
+              <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="12" aria-valuenow="4.5" aria-label="Hours left"><span style="width:37.5%"></span></div>
+              <div class="meter-legend"><span>7.5 h used in 5 lessons</span><span>Cancelled lessons don't count</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:start">
+            <div class="card table-wrap">
+              <div class="card-head"><h2>Upcoming lessons</h2></div>
+              <table>
+                <tbody>
+                  <tr><td>Tue, 17 Nov</td><td class="num">16:00 – 17:30 WIB</td><td><span class="badge">Scheduled</span></td></tr>
+                  <tr class="is-muted"><td>Thu, 19 Nov</td><td class="num"><s>16:00 – 17:30 WIB</s></td><td><span class="badge badge-danger">Cancelled</span></td></tr>
+                  <tr><td>Sat, 21 Nov</td><td class="num">09:00 – 10:30 WIB</td><td><span class="badge">Make-up</span></td></tr>
+                  <tr><td>Tue, 24 Nov</td><td class="num">16:00 – 17:30 WIB</td><td><span class="badge">Scheduled</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div><h2>Logbooks</h2><p>Written by your tutor, reviewed by our admin.</p></div></div>
+              <div class="list">
+                <div class="list-item">
+                  <div class="list-icon"><svg class="i"><use href="#i-clipboard"/></svg></div>
+                  <div class="grow"><div class="strong">September 2026</div><div class="xs muted">8 lessons, approved 3 Oct</div></div>
+                  <button class="btn btn-outline btn-sm" data-open="dlg-logbook">Read</button>
+                </div>
+                <div class="list-item">
+                  <div class="list-icon"><svg class="i"><use href="#i-clock"/></svg></div>
+                  <div class="grow"><div class="strong">October 2026</div><div class="xs muted">Being reviewed. You'll see it once it's approved.</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Catalogue ============ -->
+      <section data-page="catalogue" data-title="Find a class">
+        <div class="page-head">
+          <div><h1>Find a class</h1><p>Enroll to get an invoice for the package. Your seat is held while the invoice is unpaid.</p></div>
+        </div>
+        <div class="card">
+          <div class="class-card">
+            <div class="stack-sm">
+              <div class="row"><h2>English Conversation Group A</h2><span class="badge badge-success">You're enrolled</span></div>
+              <p class="muted">Budi Santoso, Tue and Thu, 16:00 – 17:30 WIB</p>
+              <div class="row small"><div class="seats"><i class="taken"></i><i class="taken"></i></div><span class="muted">Full, 2 of 2 seats</span></div>
+            </div>
+            <div style="text-align:right">
+              <div class="strong num">Rp1.800.000</div><div class="xs muted">12 h × Rp150.000</div>
+              <a class="btn btn-outline btn-sm" href="#my-class" style="margin-top:10px">Go to class</a>
+            </div>
+          </div>
+          <div class="class-card">
+            <div class="stack-sm">
+              <h2>Math Olympiad Prep</h2>
+              <p class="muted">Sari Wulandari, Saturdays, 10:00 – 12:00 WIB</p>
+              <div class="row small"><div class="seats"><i></i><i></i><i></i><i></i></div><span class="muted">4 seats left</span></div>
+            </div>
+            <div style="text-align:right">
+              <div class="strong num">Rp1.400.000</div><div class="xs muted">8 h × Rp175.000</div>
+              <button class="btn btn-sm" style="margin-top:10px" data-open="dlg-enroll">Enroll</button>
+            </div>
+          </div>
+        </div>
+        <div class="alert" style="margin-top:16px"><svg class="i"><use href="#i-info"/></svg><p class="small">Student 3 (Dewi) sees English Conversation Group A as <strong>Full</strong> with the Enroll button disabled, because both seats are taken.</p></div>
+      </section>
+
+      <!-- ============ Invoices ============ -->
+      <section data-page="invoices" data-title="Invoices">
+        <div class="page-head">
+          <div><h1>Invoices</h1><p>Payment is simulated in this version: pay the admin directly, and they'll mark your invoice paid.</p></div>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Invoice</th><th>Class</th><th>Package</th><th class="num">Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr class="only-paid"><td class="strong">INV-0001<span class="sub">Issued 28 Oct 2026</span></td><td>English Conversation Group A</td><td>12 h × Rp150.000</td><td class="num">Rp1.800.000</td><td><span class="badge badge-success">Paid</span><span class="sub">28 Oct, 14:12 WIB</span></td></tr>
+              <tr class="only-unpaid"><td class="strong">INV-0002<span class="sub">Issued 11 Nov 2026</span></td><td>English Conversation Group A</td><td>12 h × Rp150.000</td><td class="num strong">Rp1.800.000</td><td><span class="badge badge-danger">Unpaid</span><span class="sub">Waiting for admin confirmation</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg-enroll" aria-labelledby="dlg-enroll-t">
+  <div class="dialog-head"><h2 id="dlg-enroll-t">Enroll in Math Olympiad Prep?</h2><p>You'll get an invoice for 8 hours × Rp175.000 = Rp1.400.000. Schedule and logbooks open after it's paid.</p></div>
+  <div class="dialog-foot"><button class="btn btn-outline" data-close>Cancel</button><button class="btn" data-close>Enroll and get invoice</button></div>
+</dialog>
+
+<dialog id="dlg-logbook" aria-labelledby="dlg-logbook-t" style="width:min(680px,calc(100vw - 32px))">
+  <div class="dialog-head row-between"><div><h2 id="dlg-logbook-t">September 2026 logbook</h2><p>English Conversation Group A, by Budi Santoso</p></div><button class="btn btn-ghost btn-sm" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div style="max-height:60vh;overflow:auto;margin-top:12px;border-top:1px solid var(--border)">
+    <article class="entry">
+      <div class="entry-head"><h3>Tue, 29 Sep, 16:00 – 17:30 WIB</h3></div>
+      <div class="entry-grid">
+        <div><h4>Topic</h4><p>Describing people</p></div>
+        <div><h4>Activities</h4><p>"Guess who" with photos of famous Indonesians.</p></div>
+        <div><h4>Tutor observation</h4><p>The group used a wide range of adjectives; word order still varies.</p></div>
+        <div><h4>Future recommendation</h4><p>Describe a family member in five sentences at home.</p></div>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="entry-head"><h3>Thu, 24 Sep, 16:00 – 17:30 WIB</h3></div>
+      <div class="entry-grid">
+        <div><h4>Topic</h4><p>Daily routines</p></div>
+        <div><h4>Activities</h4><p>Timeline drawing and presenting a typical school day.</p></div>
+        <div><h4>Tutor observation</h4><p>Present simple is solid; adverbs of frequency improving.</p></div>
+        <div><h4>Future recommendation</h4><p>Keep a short English diary for one week.</p></div>
+      </div>
+    </article>
+    <p class="small muted" style="padding:14px 20px">6 earlier entries</p>
+  </div>
+</dialog>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

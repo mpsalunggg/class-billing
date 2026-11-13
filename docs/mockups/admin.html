@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin | Star Generation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="i"><use href="#i-star"/></svg></div>
+      <div><div class="brand-name">Star Generation</div><div class="brand-role">Admin</div></div>
+    </div>
+    <nav class="nav" aria-label="Admin">
+      <a href="#dashboard"><svg class="i"><use href="#i-home"/></svg>Dashboard</a>
+      <a href="#classes"><svg class="i"><use href="#i-book"/></svg>Classes</a>
+      <a href="#students"><svg class="i"><use href="#i-users"/></svg>Students</a>
+      <a href="#invoices"><svg class="i"><use href="#i-receipt"/></svg>Invoices<span class="count">1</span></a>
+      <a href="#schedules"><svg class="i"><use href="#i-calendar"/></svg>Schedules</a>
+      <a href="#logbooks"><svg class="i"><use href="#i-clipboard"/></svg>Logbooks<span class="count">1</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="avatar">NP</div>
+      <div class="who">Nadia Putri<span>admin@stargeneration.test</span></div>
+      <a href="login.html" aria-label="Sign out"><svg class="i"><use href="#i-logout"/></svg></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-ghost btn-sm menu-btn" data-toggle-nav aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <span class="crumb">Admin</span><span class="crumb">/</span><strong data-page-title></strong>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ Dashboard ============ -->
+      <section data-page="dashboard" data-title="Dashboard">
+        <div class="page-head">
+          <div><h1>Good afternoon, Nadia</h1><p>Here's what needs you today. Figures are for November 2026, in WIB.</p></div>
+        </div>
+
+        <div class="stack">
+          <div class="card stats">
+            <div class="stat"><div class="label">Unpaid invoices</div><div class="value">Rp1.800.000</div><div class="meta">1 invoice, oldest 2 days</div></div>
+            <div class="stat"><div class="label">Active students</div><div class="value">1 <span class="muted" style="font-size:16px">of 2 seats</span></div><div class="meta">1 waiting for payment</div></div>
+            <div class="stat"><div class="label">Lessons this month</div><div class="value">4 <span class="muted" style="font-size:16px">/ 8</span></div><div class="meta">6 hours taught</div></div>
+            <div class="stat"><div class="label">Margin to date</div><div class="value">Rp600.000</div><div class="meta">Paid in minus tutor earnings</div></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><div><h2>Needs your attention</h2><p>Sorted by what blocks someone else.</p></div></div>
+              <div class="list">
+                <div class="list-item">
+                  <div class="list-icon gold"><svg class="i"><use href="#i-clipboard"/></svg></div>
+                  <div class="grow"><div class="strong">October logbook submitted</div><div class="xs muted">English Conversation Group A, by Budi Santoso, 2 Nov</div></div>
+                  <a class="btn btn-outline btn-sm" href="#logbooks">Review</a>
+                </div>
+                <div class="list-item">
+                  <div class="list-icon red"><svg class="i"><use href="#i-receipt"/></svg></div>
+                  <div class="grow"><div class="strong">INV-0002 is unpaid</div><div class="xs muted">Rizky Pratama, Rp1.800.000, issued 11 Nov</div></div>
+                  <a class="btn btn-outline btn-sm" href="#invoices">Open</a>
+                </div>
+                <div class="list-item">
+                  <div class="list-icon"><svg class="i"><use href="#i-clock"/></svg></div>
+                  <div class="grow"><div class="strong">Ayu Lestari has 4.5 hours left</div><div class="xs muted">About 3 lessons. Package runs out around 24 Nov.</div></div>
+                  <a class="btn btn-outline btn-sm" href="#students">View</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div><h2>Class profitability</h2><p>All time, from paid invoices and approved logbooks.</p></div></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Class</th><th class="num">Students paid</th><th class="num">Tutor earned</th><th class="num">Margin</th></tr></thead>
+                  <tbody>
+                    <tr><td>English Conversation Group A<span class="sub">Budi Santoso</span></td><td class="num">Rp1.800.000</td><td class="num">Rp1.200.000</td><td class="num strong">Rp600.000</td></tr>
+                    <tr><td>Math Olympiad Prep<span class="sub">Sari Wulandari</span></td><td class="num">Rp0</td><td class="num">Rp0</td><td class="num muted">Rp0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Classes ============ -->
+      <section data-page="classes" data-title="Classes">
+        <div class="page-head">
+          <div><h1>Classes</h1><p>Rates are per hour. Student rates are visible only to admins.</p></div>
+          <button class="btn" data-open="dlg-class"><svg class="i"><use href="#i-plus"/></svg>New class</button>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Class</th><th>Seats</th><th class="num">Student rate</th><th class="num">Tutor rate</th><th class="num">Margin / hour</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="strong">English Conversation Group A</span><span class="sub">Tutor: Budi Santoso</span></td>
+                <td><div class="seats"><i class="taken"></i><i class="taken"></i></div><span class="sub">2 of 2, full</span></td>
+                <td class="num">Rp150.000</td><td class="num">Rp100.000</td><td class="num">Rp50.000</td>
+                <td class="num"><button class="btn btn-ghost btn-sm" data-open="dlg-edit"><svg class="i"><use href="#i-edit"/></svg>Edit</button></td>
+              </tr>
+              <tr>
+                <td><span class="strong">Math Olympiad Prep</span><span class="sub">Tutor: Sari Wulandari</span></td>
+                <td><div class="seats"><i></i><i></i><i></i><i></i></div><span class="sub">0 of 4</span></td>
+                <td class="num">Rp175.000</td><td class="num">Rp120.000</td><td class="num">Rp55.000</td>
+                <td class="num"><button class="btn btn-ghost btn-sm" data-open="dlg-edit"><svg class="i"><use href="#i-edit"/></svg>Edit</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ Students ============ -->
+      <section data-page="students" data-title="Students">
+        <div class="page-head">
+          <div><h1>Students</h1><p>Hours left = hours on paid invoices minus finished lessons since enrolling.</p></div>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Student</th><th>Class</th><th>Enrollment</th><th class="num">Bought</th><th class="num">Used</th><th class="num">Left</th></tr></thead>
+            <tbody>
+              <tr><td><span class="strong">Ayu Lestari</span><span class="sub">student1@stargeneration.test</span></td><td>English Conversation Group A</td><td><span class="badge badge-success">Active</span></td><td class="num">12 h</td><td class="num">7.5 h</td><td class="num"><span class="badge badge-warning">4.5 h</span></td></tr>
+              <tr><td><span class="strong">Rizky Pratama</span><span class="sub">student2@stargeneration.test</span></td><td>English Conversation Group A</td><td><span class="badge badge-warning">Pending payment</span></td><td class="num">0 h</td><td class="num">0 h</td><td class="num muted">Starts after payment</td></tr>
+              <tr class="is-muted"><td><span class="strong">Dewi Anggraini</span><span class="sub">student3@stargeneration.test</span></td><td>Not enrolled</td><td><span class="badge">None</span></td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ Invoices ============ -->
+      <section data-page="invoices" data-title="Invoices">
+        <div class="page-head">
+          <div><h1>Invoices</h1><p>Payment is simulated. Only admins mark an invoice paid; a paid invoice can be voided with a reason, never edited.</p></div>
+          <div class="tabs" data-tabs="inv" role="tablist">
+            <button data-tab="all" aria-selected="true">All</button>
+            <button data-tab="unpaid" aria-selected="false">Unpaid</button>
+            <button data-tab="paid" aria-selected="false">Paid</button>
+            <button data-tab="void" aria-selected="false">Void</button>
+          </div>
+        </div>
+        <div class="card table-wrap" data-tab-target="inv">
+          <table>
+            <thead><tr><th>Invoice</th><th>Student</th><th>Package</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr data-status="unpaid">
+                <td class="strong">INV-0002<span class="sub">Issued 11 Nov 2026</span></td>
+                <td>Rizky Pratama<span class="sub">English Conversation Group A</span></td>
+                <td>12 h × Rp150.000</td><td class="num strong">Rp1.800.000</td>
+                <td><span class="badge badge-danger">Unpaid</span></td>
+                <td class="num"><div class="row" style="justify-content:flex-end"><button class="btn btn-ghost btn-sm" data-open="dlg-void">Void</button><button class="btn btn-success btn-sm" data-open="dlg-paid"><svg class="i"><use href="#i-check"/></svg>Mark paid</button></div></td>
+              </tr>
+              <tr data-status="paid">
+                <td class="strong">INV-0001<span class="sub">Issued 28 Oct 2026</span></td>
+                <td>Ayu Lestari<span class="sub">English Conversation Group A</span></td>
+                <td>12 h × Rp150.000</td><td class="num">Rp1.800.000</td>
+                <td><span class="badge badge-success">Paid</span><span class="sub">28 Oct, 14:12 WIB by Nadia</span></td>
+                <td class="num"><button class="btn btn-ghost btn-sm" data-open="dlg-void">Void</button></td>
+              </tr>
+              <tr data-status="void" class="is-muted">
+                <td class="strong">INV-0003<span class="sub">Issued 20 Oct 2026</span></td>
+                <td>Dewi Anggraini<span class="sub">Math Olympiad Prep</span></td>
+                <td>8 h × Rp175.000</td><td class="num"><s>Rp1.400.000</s></td>
+                <td><span class="badge">Void</span><span class="sub">Student withdrew before paying</span></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ Schedules ============ -->
+      <section data-page="schedules" data-title="Schedules">
+        <div class="page-head">
+          <div><h1>Schedules</h1><p>All lessons across classes. Times are WIB (UTC+7).</p></div>
+          <select class="select" style="width:auto"><option>November 2026</option><option>October 2026</option></select>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Time (WIB)</th><th>Class</th><th>Tutor</th><th class="num">Hours</th><th>Status</th><th>Logbook entry</th></tr></thead>
+            <tbody>
+              <tr><td>Tue, 3 Nov</td><td class="num">16:00 – 17:30</td><td>English Conversation Group A</td><td>Budi Santoso</td><td class="num">1.5</td><td><span class="badge badge-info">Done</span></td><td><span class="badge badge-success">Written</span></td></tr>
+              <tr><td>Thu, 5 Nov</td><td class="num">16:00 – 17:30</td><td>English Conversation Group A</td><td>Budi Santoso</td><td class="num">1.5</td><td><span class="badge badge-info">Done</span></td><td><span class="badge badge-success">Written</span></td></tr>
+              <tr><td>Tue, 10 Nov</td><td class="num">16:00 – 17:30</td><td>English Conversation Group A</td><td>Budi Santoso</td><td class="num">1.5</td><td><span class="badge badge-info">Done</span></td><td><span class="badge badge-warning">Missing</span></td></tr>
+              <tr><td>Thu, 12 Nov</td><td class="num">16:00 – 17:30</td><td>English Conversation Group A</td><td>Budi Santoso</td><td class="num">1.5</td><td><span class="badge badge-info">Done</span></td><td><span class="badge badge-warning">Missing</span></td></tr>
+              <tr><td>Tue, 17 Nov</td><td class="num">16:00 – 17:30</td><td>English Conversation Group A</td><td>Budi Santoso</td><td class="num">1.5</td><td><span class="badge">Scheduled</span></td><td class="muted">After the lesson</td></tr>
+              <tr class="is-muted"><td>Thu, 19 Nov</td><td class="num">16:00 – 17:30</td><td>English Conversation Group A</td><td>Budi Santoso</td><td class="num"><s>1.5</s></td><td><span class="badge badge-danger">Cancelled</span></td><td>Not counted</td></tr>
+              <tr><td>Sat, 21 Nov</td><td class="num">09:00 – 10:30</td><td>English Conversation Group A</td><td>Budi Santoso</td><td class="num">1.5</td><td><span class="badge">Scheduled</span></td><td class="muted">Make-up for 19 Nov</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ Logbook review ============ -->
+      <section data-page="logbooks" data-title="Logbook review">
+        <div class="page-head">
+          <div>
+            <h1>October 2026 logbook</h1>
+            <p>English Conversation Group A, by Budi Santoso. Submitted 2 Nov, 10:41 WIB.</p>
+          </div>
+          <span class="badge badge-warning">Waiting for review</span>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <div class="card-head"><div><h2>4 entries</h2><p>One per finished lesson. Students see these only after you approve.</p></div></div>
+            <article class="entry">
+              <div class="entry-head"><h3>Tue, 20 Oct, 16:00 – 17:30 WIB</h3><span class="muted small">1.5 h</span></div>
+              <div class="entry-grid">
+                <div><h4>Topic</h4><p>Introducing yourself at school</p></div>
+                <div><h4>Activities</h4><p>Pair interviews, then each student introduced their partner to the group.</p></div>
+                <div><h4>Tutor observation</h4><p>Both students were confident with names and hobbies; past tense still shaky.</p></div>
+                <div><h4>Future recommendation</h4><p>Short daily practice: describe yesterday in three sentences.</p></div>
+              </div>
+            </article>
+            <article class="entry">
+              <div class="entry-head"><h3>Thu, 22 Oct, 16:00 – 17:30 WIB</h3><span class="muted small">1.5 h</span></div>
+              <div class="entry-grid">
+                <div><h4>Topic</h4><p>Simple past tense in conversation</p></div>
+                <div><h4>Activities</h4><p>Story chain game and a listening exercise about a weekend trip.</p></div>
+                <div><h4>Tutor observation</h4><p>Regular verbs are fine now. Irregular verbs need repetition.</p></div>
+                <div><h4>Future recommendation</h4><p>Flashcards for the 20 most common irregular verbs.</p></div>
+              </div>
+            </article>
+            <article class="entry">
+              <div class="entry-head"><h3>Tue, 27 Oct, 16:00 – 17:30 WIB</h3><span class="muted small">1.5 h</span></div>
+              <div class="entry-grid">
+                <div><h4>Topic</h4><p>Asking for directions</p></div>
+                <div><h4>Activities</h4><p>Role-play with a printed map of a shopping mall.</p></div>
+                <div><h4>Tutor observation</h4><p>Good use of polite phrases; prepositions of place mixed up.</p></div>
+                <div><h4>Future recommendation</h4><p>Review "next to / opposite / between" before next lesson.</p></div>
+              </div>
+            </article>
+            <article class="entry">
+              <div class="entry-head"><h3>Thu, 29 Oct, 16:00 – 17:30 WIB</h3><span class="muted small">1.5 h</span></div>
+              <div class="entry-grid">
+                <div><h4>Topic</h4><p>Ordering food at a restaurant</p></div>
+                <div><h4>Activities</h4><p>Menu reading and a café role-play, recorded for self-review.</p></div>
+                <div><h4>Tutor observation</h4><p>Ayu joined this week and kept up well. Pronunciation of "would" needs work.</p></div>
+                <div><h4>Future recommendation</h4><p>Listen back to the recording and note two phrases to improve.</p></div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="stack">
+            <div class="card receipt">
+              <div class="card-head"><div><h2>Earnings preview</h2><p>What Budi will earn when you approve.</p></div></div>
+              <div class="card-body">
+                <dl class="dl">
+                  <dt>Lessons</dt><dd>4</dd>
+                  <dt>Hours</dt><dd>4 × 1.5 h = 6 h</dd>
+                  <dt>Tutor rate</dt><dd>Rp100.000 / h</dd>
+                </dl>
+                <div class="total"><span class="muted">Total</span><strong>Rp600.000</strong></div>
+                <p class="xs muted" style="margin-top:10px">Counted once per lesson at today's tutor rate. Approving again adds nothing.</p>
+              </div>
+              <div class="card-foot">
+                <button class="btn btn-outline" data-open="dlg-changes"><svg class="i"><use href="#i-message"/></svg>Request changes</button>
+                <button class="btn btn-success" data-open="dlg-approve"><svg class="i"><use href="#i-check"/></svg>Approve</button>
+              </div>
+            </div>
+            <div class="alert"><svg class="i"><use href="#i-info"/></svg><p class="small">After approval this logbook is read-only and becomes visible to students who have paid for this class.</p></div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ Dialogs ============ -->
+<dialog id="dlg-class" aria-labelledby="dlg-class-t">
+  <div class="dialog-head"><h2 id="dlg-class-t">New class</h2><p>Students pay the student rate; the tutor earns the tutor rate per lesson hour.</p></div>
+  <div class="dialog-body">
+    <div class="field"><label for="c-name">Class name</label><input id="c-name" class="input" placeholder="e.g. English Conversation Group B" /></div>
+    <div class="grid-2">
+      <div class="field"><label for="c-srate">Student rate per hour</label><div class="input-affix"><span>Rp</span><input id="c-srate" class="input" inputmode="numeric" value="150.000" /></div></div>
+      <div class="field"><label for="c-trate">Tutor rate per hour</label><div class="input-affix"><span>Rp</span><input id="c-trate" class="input" inputmode="numeric" value="100.000" /></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label for="c-cap">Capacity</label><input id="c-cap" class="input" type="number" min="1" value="2" /></div>
+      <div class="field"><label for="c-tutor">Tutor</label><select id="c-tutor" class="select"><option>Budi Santoso</option><option>Sari Wulandari</option></select></div>
+    </div>
+    <div class="field"><label for="c-pkg">Package size</label><div class="input-affix"><span>hours</span><input id="c-pkg" class="input" type="number" value="12" /></div><span class="hint">Invoice = package hours × student rate = Rp1.800.000</span></div>
+  </div>
+  <div class="dialog-foot"><button class="btn btn-outline" data-close>Cancel</button><button class="btn" data-close>Create class</button></div>
+</dialog>
+
+<dialog id="dlg-edit" aria-labelledby="dlg-edit-t">
+  <div class="dialog-head"><h2 id="dlg-edit-t">Edit English Conversation Group A</h2><p>2 students are enrolled.</p></div>
+  <div class="dialog-body">
+    <div class="grid-2">
+      <div class="field"><label for="e-srate">Student rate per hour</label><div class="input-affix"><span>Rp</span><input id="e-srate" class="input" value="160.000" /></div></div>
+      <div class="field"><label for="e-trate">Tutor rate per hour</label><div class="input-affix"><span>Rp</span><input id="e-trate" class="input" value="100.000" /></div></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label for="e-cap">Capacity</label><input id="e-cap" class="input is-invalid" type="number" value="1" /><span class="error"><svg class="i"><use href="#i-alert"/></svg>Can't be below the 2 students already enrolled.</span></div>
+      <div class="field"><label for="e-tutor">Tutor</label><select id="e-tutor" class="select"><option>Budi Santoso</option><option>Sari Wulandari</option></select></div>
+    </div>
+    <div class="alert alert-warning"><svg class="i"><use href="#i-alert"/></svg>
+      <div class="small"><strong>What changes for current students</strong><br />Existing invoices keep the rate they were issued at. The new student rate applies to new invoices only. A new tutor rate applies to lessons approved from now on. A new tutor takes over future lessons; past lessons stay credited to the tutor who taught them.</div>
+    </div>
+  </div>
+  <div class="dialog-foot"><button class="btn btn-outline" data-close>Cancel</button><button class="btn" disabled>Save changes</button></div>
+</dialog>
+
+<dialog id="dlg-paid" aria-labelledby="dlg-paid-t">
+  <div class="dialog-head"><h2 id="dlg-paid-t">Mark INV-0002 as paid?</h2><p>Rizky Pratama, Rp1.800.000. Rizky gets access to the class schedule and approved logbooks straight away.</p></div>
+  <div class="dialog-body">
+    <div class="field"><label for="p-ref">Payment reference</label><input id="p-ref" class="input" placeholder="e.g. BCA transfer 11/11" /><span class="hint">Recorded with your name and the time.</span></div>
+  </div>
+  <div class="dialog-foot"><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-success" data-close>Mark paid</button></div>
+</dialog>
+
+<dialog id="dlg-void" aria-labelledby="dlg-void-t">
+  <div class="dialog-head"><h2 id="dlg-void-t">Void this invoice?</h2><p>A voided invoice can't be paid or restored. If it was paid, the student loses the hours it added.</p></div>
+  <div class="dialog-body">
+    <div class="field"><label for="v-reason">Reason</label><textarea id="v-reason" class="textarea" placeholder="Visible to the student"></textarea></div>
+  </div>
+  <div class="dialog-foot"><button class="btn btn-outline" data-close>Keep invoice</button><button class="btn btn-danger" data-close>Void invoice</button></div>
+</dialog>
+
+<dialog id="dlg-approve" aria-labelledby="dlg-approve-t">
+  <div class="dialog-head"><h2 id="dlg-approve-t">Approve October logbook?</h2><p>Budi earns Rp600.000 for 4 lessons. The logbook becomes read-only and visible to paid students.</p></div>
+  <div class="dialog-foot"><button class="btn btn-outline" data-close>Cancel</button><button class="btn btn-success" data-close>Approve logbook</button></div>
+</dialog>
+
+<dialog id="dlg-changes" aria-labelledby="dlg-changes-t">
+  <div class="dialog-head"><h2 id="dlg-changes-t">Request changes</h2><p>The logbook goes back to Budi as editable. Nothing is earned until you approve.</p></div>
+  <div class="dialog-body">
+    <div class="field"><label for="r-note">What needs fixing</label><textarea id="r-note" class="textarea">29 Oct: please don't name students individually in observations, parents of other students can read this.</textarea></div>
+  </div>
+  <div class="dialog-foot"><button class="btn btn-outline" data-close>Cancel</button><button class="btn" data-close><svg class="i"><use href="#i-send"/></svg>Send back to tutor</button></div>
+</dialog>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

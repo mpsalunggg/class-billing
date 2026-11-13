@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Class Billing Mockups</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .wrap { max-width: 880px; margin: 0 auto; padding: 56px 16px; }
+    .wrap > header { margin-bottom: 28px; }
+    .wrap > header p { color: var(--muted-foreground); margin-top: 8px; max-width: 62ch; }
+    .role { display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: center; padding: 20px; text-decoration: none; }
+    .role + .role { border-top: 1px solid var(--border); }
+    .role:hover { background: #f3f6fa; }
+    .role .list-icon { width: 44px; height: 44px; }
+    .role p { color: var(--muted-foreground); font-size: 13px; margin-top: 2px; }
+    @media (max-width: 560px) { .role { grid-template-columns: 44px 1fr; } .role .go { display: none; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand" style="padding:0 0 20px">
+      <div class="brand-mark"><svg class="i"><use href="#i-star"/></svg></div>
+      <div class="brand-name">Star Generation</div>
+    </div>
+    <h1>Group Class Enrollment &amp; Billing mockups</h1>
+    <p>Static, clickable mockups of the three role views, built on the design tokens and data model in <code>docs/ARCHITECTURE.md</code>. All figures come from one consistent seed: English Conversation Group A, capacity 2, Rp150.000 student rate, Rp100.000 tutor rate, 12-hour package.</p>
+  </header>
+
+  <div class="card">
+    <a class="role" href="login.html">
+      <div class="list-icon"><svg class="i i-lg"><use href="#i-lock"/></svg></div>
+      <div><h3>Sign in</h3><p>Email and password only, seeded accounts, no sign-up.</p></div>
+      <span class="btn btn-outline btn-sm go">Open</span>
+    </a>
+    <a class="role" href="admin.html">
+      <div class="list-icon gold"><svg class="i i-lg"><use href="#i-trend"/></svg></div>
+      <div><h3>Admin</h3><p>Dashboard, classes, students' hours, invoices, schedules, logbook review with earnings preview.</p></div>
+      <span class="btn btn-outline btn-sm go">Open</span>
+    </a>
+    <a class="role" href="tutor.html">
+      <div class="list-icon"><svg class="i i-lg"><use href="#i-calendar"/></svg></div>
+      <div><h3>Tutor</h3><p>Schedule with overlap check, monthly logbook editor, earnings per lesson. No student rates.</p></div>
+      <span class="btn btn-outline btn-sm go">Open</span>
+    </a>
+    <a class="role" href="student.html">
+      <div class="list-icon"><svg class="i i-lg"><use href="#i-book"/></svg></div>
+      <div><h3>Student</h3><p>Hours left, schedule, approved logbooks, invoices. Switch to the unpaid view from the top bar.</p></div>
+      <span class="btn btn-outline btn-sm go">Open</span>
+    </a>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

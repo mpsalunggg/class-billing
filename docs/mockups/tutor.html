@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tutor | Star Generation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="i"><use href="#i-star"/></svg></div>
+      <div><div class="brand-name">Star Generation</div><div class="brand-role">Tutor</div></div>
+    </div>
+    <nav class="nav" aria-label="Tutor">
+      <a href="#schedule"><svg class="i"><use href="#i-calendar"/></svg>Schedule</a>
+      <a href="#logbook"><svg class="i"><use href="#i-clipboard"/></svg>Logbook<span class="count">2</span></a>
+      <a href="#earnings"><svg class="i"><use href="#i-wallet"/></svg>Earnings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="avatar">BS</div>
+      <div class="who">Budi Santoso<span>tutor1@stargeneration.test</span></div>
+      <a href="login.html" aria-label="Sign out"><svg class="i"><use href="#i-logout"/></svg></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-ghost btn-sm menu-btn" data-toggle-nav aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <span class="crumb">Tutor</span><span class="crumb">/</span><strong data-page-title></strong>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ Schedule ============ -->
+      <section data-page="schedule" data-title="Schedule">
+        <div class="page-head">
+          <div><h1>Schedule</h1><p>Your lessons for English Conversation Group A. Times are WIB (UTC+7).</p></div>
+          <button class="btn" data-open="dlg-lesson"><svg class="i"><use href="#i-plus"/></svg>Schedule lesson</button>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-head"><div><h2>Next lesson</h2><p>Tue, 17 Nov 2026</p></div><span class="badge badge-info">In 4 days</span></div>
+            <div class="card-body row-between">
+              <div>
+                <div style="font-size:22px;font-weight:600" class="num">16:00 – 17:30 WIB</div>
+                <div class="muted">English Conversation Group A, 2 students</div>
+              </div>
+              <button class="btn btn-danger btn-sm" data-open="dlg-cancel">Cancel lesson</button>
+            </div>
+          </div>
+
+          <div class="card table-wrap">
+            <div class="card-head"><h2>November 2026</h2></div>
+            <table>
+              <thead><tr><th>Date</th><th>Time (WIB)</th><th class="num">Hours</th><th>Status</th><th>Logbook entry</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>Tue, 3 Nov</td><td class="num">16:00 – 17:30</td><td class="num">1.5</td><td><span class="badge badge-info">Done</span></td><td><span class="badge badge-success">Written</span></td><td></td></tr>
+                <tr><td>Thu, 5 Nov</td><td class="num">16:00 – 17:30</td><td class="num">1.5</td><td><span class="badge badge-info">Done</span></td><td><span class="badge badge-success">Written</span></td><td></td></tr>
+                <tr><td>Tue, 10 Nov</td><td class="num">16:00 – 17:30</td><td class="num">1.5</td><td><span class="badge badge-info">Done</span></td><td><span class="badge badge-warning">To write</span></td><td class="num"><a class="btn btn-outline btn-sm" href="#logbook">Write entry</a></td></tr>
+                <tr><td>Thu, 12 Nov</td><td class="num">16:00 – 17:30</td><td class="num">1.5</td><td><span class="badge badge-info">Done</span></td><td><span class="badge badge-warning">To write</span></td><td class="num"><a class="btn btn-outline btn-sm" href="#logbook">Write entry</a></td></tr>
+                <tr><td>Tue, 17 Nov</td><td class="num">16:00 – 17:30</td><td class="num">1.5</td><td><span class="badge">Scheduled</span></td><td class="muted">After the lesson</td><td></td></tr>
+                <tr class="is-muted"><td>Thu, 19 Nov</td><td class="num">16:00 – 17:30</td><td class="num"><s>1.5</s></td><td><span class="badge badge-danger">Cancelled</span></td><td>Not needed</td><td></td></tr>
+                <tr><td>Sat, 21 Nov</td><td class="num">09:00 – 10:30</td><td class="num">1.5</td><td><span class="badge">Scheduled</span></td><td class="muted">After the lesson</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Logbook ============ -->
+      <section data-page="logbook" data-title="Logbook">
+        <div class="page-head">
+          <div><h1>November 2026 logbook</h1><p>English Conversation Group A. Write one entry after each lesson, then submit when the month is complete.</p></div>
+          <div class="row">
+            <select class="select" style="width:auto"><option>November 2026 (draft)</option><option>October 2026 (submitted)</option><option>September 2026 (approved)</option></select>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="alert alert-warning"><svg class="i"><use href="#i-message"/></svg>
+            <div class="small"><strong>Earlier example: changes requested by Nadia on September's logbook</strong><br />"29 Sep: please don't name students individually in observations." Edit the entry, then submit again.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h2>2 of 4 finished lessons written</h2><p>Lessons appear here once they've ended. Cancelled lessons don't need an entry.</p></div>
+              <span class="badge">Draft</span>
+            </div>
+
+            <article class="entry">
+              <div class="entry-head"><h3>Tue, 3 Nov, 16:00 – 17:30 WIB</h3><button class="btn btn-ghost btn-sm"><svg class="i"><use href="#i-edit"/></svg>Edit</button></div>
+              <div class="entry-grid">
+                <div><h4>Topic</h4><p>Talking about future plans</p></div>
+                <div><h4>Activities</h4><p>"Going to" vs "will" sorting game, then a short holiday-plan presentation.</p></div>
+                <div><h4>Tutor observation</h4><p>Group uses "going to" naturally; "will" for promises still rare.</p></div>
+                <div><h4>Future recommendation</h4><p>Write three promises for next week using "will".</p></div>
+              </div>
+            </article>
+            <article class="entry">
+              <div class="entry-head"><h3>Thu, 5 Nov, 16:00 – 17:30 WIB</h3><button class="btn btn-ghost btn-sm"><svg class="i"><use href="#i-edit"/></svg>Edit</button></div>
+              <div class="entry-grid">
+                <div><h4>Topic</h4><p>Making phone calls</p></div>
+                <div><h4>Activities</h4><p>Scripted then unscripted calls to book a cinema ticket.</p></div>
+                <div><h4>Tutor observation</h4><p>Better fluency in the unscripted round; still pause for numbers.</p></div>
+                <div><h4>Future recommendation</h4><p>Practise reading phone numbers and prices aloud.</p></div>
+              </div>
+            </article>
+
+            <article class="entry is-todo">
+              <div class="entry-head"><h3>Tue, 10 Nov, 16:00 – 17:30 WIB</h3><span class="badge badge-warning">To write</span></div>
+              <div class="grid-2">
+                <div class="field"><label for="t-topic">Topic</label><input id="t-topic" class="input" placeholder="What the lesson covered" /></div>
+                <div class="field"><label for="t-act">Activities</label><textarea id="t-act" class="textarea" placeholder="What you did in class"></textarea></div>
+                <div class="field"><label for="t-obs">Tutor observation</label><textarea id="t-obs" class="textarea" placeholder="How the group did"></textarea></div>
+                <div class="field"><label for="t-rec">Future recommendation</label><textarea id="t-rec" class="textarea" placeholder="What comes next"></textarea></div>
+              </div>
+              <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn btn-sm">Save entry</button></div>
+            </article>
+
+            <article class="entry is-todo">
+              <div class="entry-head"><h3>Thu, 12 Nov, 16:00 – 17:30 WIB</h3><span class="badge badge-warning">To write</span></div>
+              <button class="btn btn-outline btn-sm"><svg class="i"><use href="#i-plus"/></svg>Add entry</button>
+            </article>
+
+            <div class="card-foot" style="justify-content:space-between">
+              <span class="small muted">You can submit once every finished lesson in November has an entry, from 1 Dec.</span>
+              <button class="btn" disabled><svg class="i"><use href="#i-send"/></svg>Finalise and submit</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Earnings ============ -->
+      <section data-page="earnings" data-title="Earnings">
+        <div class="page-head">
+          <div><h1>Earnings</h1><p>You earn your tutor rate for each lesson hour, once the month's logbook is approved.</p></div>
+        </div>
+
+        <div class="stack">
+          <div class="card stats" style="grid-template-columns:repeat(3,1fr)">
+            <div class="stat"><div class="label">Earned to date</div><div class="value">Rp1.200.000</div><div class="meta">From approved logbooks</div></div>
+            <div class="stat"><div class="label">Waiting for approval</div><div class="value">Rp600.000</div><div class="meta">October, submitted 2 Nov</div></div>
+            <div class="stat"><div class="label">Your rate</div><div class="value">Rp100.000</div><div class="meta">per hour, English Conversation Group A</div></div>
+          </div>
+
+          <div class="card table-wrap">
+            <div class="card-head"><div><h2>Per lesson</h2><p>Rate is the one in force when the logbook was approved.</p></div></div>
+            <table>
+              <thead><tr><th>Lesson</th><th>Logbook</th><th class="num">Hours</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Thu, 29 Oct<span class="sub">16:00 – 17:30 WIB</span></td><td><span class="badge badge-warning">October, in review</span></td><td class="num">1.5</td><td class="num">Rp100.000</td><td class="num muted">Rp150.000</td></tr>
+                <tr><td>Tue, 27 Oct<span class="sub">16:00 – 17:30 WIB</span></td><td><span class="badge badge-warning">October, in review</span></td><td class="num">1.5</td><td class="num">Rp100.000</td><td class="num muted">Rp150.000</td></tr>
+                <tr><td>Thu, 22 Oct<span class="sub">16:00 – 17:30 WIB</span></td><td><span class="badge badge-warning">October, in review</span></td><td class="num">1.5</td><td class="num">Rp100.000</td><td class="num muted">Rp150.000</td></tr>
+                <tr><td>Tue, 20 Oct<span class="sub">16:00 – 17:30 WIB</span></td><td><span class="badge badge-warning">October, in review</span></td><td class="num">1.5</td><td class="num">Rp100.000</td><td class="num muted">Rp150.000</td></tr>
+                <tr><td>8 lessons in September<span class="sub">Tue and Thu, 16:00 – 17:30 WIB</span></td><td><span class="badge badge-success">September, approved</span></td><td class="num">12</td><td class="num">Rp100.000</td><td class="num strong">Rp1.200.000</td></tr>
+              </tbody>
+              <tfoot><tr><td colspan="4" class="strong" style="border-top:1px solid var(--border)">Earned to date</td><td class="num strong" style="border-top:1px solid var(--border)">Rp1.200.000</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg-lesson" aria-labelledby="dlg-lesson-t">
+  <div class="dialog-head"><h2 id="dlg-lesson-t">Schedule lesson</h2><p>Times are in WIB (UTC+7).</p></div>
+  <div class="dialog-body">
+    <div class="field"><label for="l-class">Class</label><select id="l-class" class="select"><option>English Conversation Group A</option></select></div>
+    <div class="grid-3">
+      <div class="field"><label for="l-date">Date</label><input id="l-date" class="input" type="date" value="2026-11-17" /></div>
+      <div class="field"><label for="l-start">Start</label><input id="l-start" class="input is-invalid" type="time" value="17:00" /></div>
+      <div class="field"><label for="l-end">End</label><input id="l-end" class="input" type="time" value="18:00" /></div>
+    </div>
+    <div class="alert alert-danger"><svg class="i"><use href="#i-alert"/></svg><p class="small">You already teach 16:00 – 17:30 WIB on Tue, 17 Nov. Pick a start time from 17:30.</p></div>
+  </div>
+  <div class="dialog-foot"><button class="btn btn-outline" data-close>Cancel</button><button class="btn" disabled>Schedule lesson</button></div>
+</dialog>
+
+<dialog id="dlg-cancel" aria-labelledby="dlg-cancel-t">
+  <div class="dialog-head"><h2 id="dlg-cancel-t">Cancel Tue, 17 Nov lesson?</h2><p>Students aren't charged hours for a cancelled lesson, and it doesn't need a logbook entry. You won't earn for it.</p></div>
+  <div class="dialog-body"><div class="field"><label for="x-reason">Reason</label><input id="x-reason" class="input" placeholder="Shown to students" /></div></div>
+  <div class="dialog-foot"><button class="btn btn-outline" data-close>Keep lesson</button><button class="btn btn-danger" data-close>Cancel lesson</button></div>
+</dialog>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

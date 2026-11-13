@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in | Star Generation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+    .auth-side { background: var(--navy); color: #fff; padding: 48px; display: flex; flex-direction: column; justify-content: space-between; }
+    .auth-side h1 { font-size: 34px; max-width: 14ch; letter-spacing: -0.02em; }
+    .auth-side p { color: rgba(255,255,255,.7); max-width: 40ch; margin-top: 12px; }
+    .auth-side .rule { width: 48px; height: 4px; background: var(--gold); border-radius: 2px; margin-bottom: 20px; }
+    .auth-form { display: grid; place-items: center; padding: 32px 16px; }
+    .auth-form .card { width: min(380px, 100%); }
+    .accounts td { padding: 6px 0; border: 0; font-size: 13px; }
+    @media (max-width: 760px) { .auth { grid-template-columns: 1fr; } .auth-side { padding: 28px 16px; } .auth-side h1 { font-size: 26px; } }
+  </style>
+</head>
+<body>
+<main class="auth">
+  <section class="auth-side">
+    <div class="brand" style="padding:0">
+      <div class="brand-mark"><svg class="i"><use href="#i-star"/></svg></div>
+      <div class="brand-name">Star Generation</div>
+    </div>
+    <div>
+      <div class="rule"></div>
+      <h1>Group classes, invoices and logbooks in one place.</h1>
+      <p>Admins, tutors and students sign in here. Accounts are created by our team; there's no sign-up.</p>
+    </div>
+    <p class="xs" style="color:rgba(255,255,255,.5)">PT. Generasi Bintang Cemerlang</p>
+  </section>
+
+  <section class="auth-form">
+    <div class="card">
+      <div class="card-body stack">
+        <div><h2>Sign in</h2><p class="muted small" style="margin-top:4px">Use the email your admin gave you.</p></div>
+        <div class="field"><label for="email">Email</label><input id="email" class="input" type="email" value="admin@stargeneration.test" autocomplete="email" /></div>
+        <div class="field"><label for="pw">Password</label><input id="pw" class="input" type="password" value="password123" autocomplete="current-password" /></div>
+        <div class="alert alert-danger hidden" id="err"><svg class="i"><use href="#i-alert"/></svg><p class="small">Email or password is incorrect. Check both and try again.</p></div>
+        <a class="btn" href="admin.html" style="width:100%">Sign in</a>
+        <table class="accounts">
+          <tbody>
+            <tr><td class="muted">Seeded accounts (password <code>password123</code>)</td></tr>
+            <tr><td><a href="admin.html">admin@stargeneration.test</a></td></tr>
+            <tr><td><a href="tutor.html">tutor1@stargeneration.test</a></td></tr>
+            <tr><td><a href="student.html">student1@stargeneration.test</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>
