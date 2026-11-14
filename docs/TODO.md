@@ -8,8 +8,8 @@
 - [x] Migration: tables + enums
 - [x] Constraints: unique enrollment, `end > start`, no tutor overlap, 1 logbook/class/month, 1 entry/lesson
 - [x] Functions: `enroll_in_class`, `mark_invoice_paid`, `void_invoice`, `create_renewal_invoice`, `submit_logbook`, `approve_logbook`, `request_changes`
-- [ ] Triggers: entry only for ended lesson, approved logbook read-only
-- [ ] Class edits: capacity not below enrolled, tutor change rejected on schedule clash
+- [x] Triggers: entry only for ended lesson, approved logbook read-only, lessons change only before start
+- [x] Class edits: capacity not below enrolled, tutor change rejected on schedule clash
 - [x] Views: `student_hour_balance` (counted from `paid_at`), `class_financials`, `class_catalogue`
 - [ ] RLS for every table
 - [ ] `seed.sql`: 1 admin, 2 tutors, 3 students, 1 class (capacity 2)

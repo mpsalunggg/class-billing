@@ -201,6 +201,8 @@ Our rule of thumb: if breaking a rule would lose money or leak data, the databas
 | Capacity not exceeded | `enroll_in_class()` locks the class row (`FOR UPDATE`), counts active and pending enrollments, then inserts. Two requests can't both take the last seat. | Function |
 | Lesson ends after it starts | `CHECK (end_at > start_at)` | Constraint |
 | A tutor's lessons don't overlap | `EXCLUDE USING gist (tutor_id WITH =, tstzrange(start_at, end_at) WITH &&) WHERE (status <> 'cancelled')` | Constraint (`btree_gist`) |
+| Lessons change only before they start; cancelling needs a reason and can't be undone | `CHECK` on `cancel_reason`, plus a trigger that blocks edits to started or cancelled lessons | Constraint + trigger |
+| A lesson's tutor is the class's tutor; changing the tutor moves future lessons and is rejected on a clash; capacity can't drop below enrolled students | Triggers on `lessons` and `classes` | Trigger |
 | Times are in WIB | Stored as `timestamptz`. The month is worked out with `AT TIME ZONE 'Asia/Jakarta'`, and the UI shows and accepts WIB. | DB + UI |
 | One logbook per class per month | `UNIQUE (class_id, month)` | Constraint |
 | One entry per finished lesson | `UNIQUE (lesson_id)`, plus a trigger that checks the lesson has ended, isn't cancelled, and matches the logbook's class and month | Constraint + trigger |
