@@ -4,7 +4,7 @@
 
 - [x] Root `package.json` + Supabase CLI (`setup`, `dev`, `db:reset`, `db:stop`)
 - [x] `supabase/config.toml`: sign-up off, unused services off
-- [x] `pnpm setup` writes `.env` files for frontend and backend
+- [x] `pnpm run setup` writes `.env` files for frontend and backend
 - [x] Migration: tables + enums
 - [x] Constraints: unique enrollment, `end > start`, no tutor overlap, 1 logbook/class/month, 1 entry/lesson
 - [x] Functions: `enroll_in_class`, `mark_invoice_paid`, `void_invoice`, `create_renewal_invoice`, `create_class`, `update_class`, `submit_logbook`, `approve_logbook`, `request_changes`
@@ -22,7 +22,7 @@
 - [x] NestJS per-request Supabase client (user's token) + Zod validation pipe
 - [x] Frontend `lib/`: API client (Bearer token), Supabase auth client, IDR and WIB formatters
 - [x] Route guard per role + redirect after login
-- [x] Star Generation theme tokens (Navy, Gold, DM Sans, 6px)
+- [x] Star Generation theme tokens (Navy, Gold, Outfit, 8px controls / 12px cards)
 - [x] Sidebar layout per role, user info, sign out
 - [x] Shared components: `StatusBadge`, `Money`, `WibDateTime`, `HoursRemaining`, `EmptyState`
 
@@ -59,6 +59,6 @@
 ## 6. Submission
 
 - [x] `README.md`: setup from fresh clone + seeded logins
-- [ ] `ARCHITECTURE.md` matches the final code
-- [ ] `DECISIONS.md`: 5 open decisions, improvements, next day
+- [x] `ARCHITECTURE.md` matches the final code
+- [x] `DECISIONS.md`: 5 open decisions, improvements, next day
 - [x] `API.md`: API contract for the frontend

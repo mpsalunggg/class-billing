@@ -53,12 +53,14 @@ Services we don't use (email testing, Storage, Realtime, Edge Functions, Analyti
 The whole lifecycle is four commands, plus one after a schema change:
 
 ```bash
-pnpm setup      # start the containers, run migrations + seed.sql, write .env files
+pnpm run setup  # start the containers, run migrations + seed.sql, write .env files
 pnpm dev        # start frontend and backend
 pnpm db:reset   # drop everything and rebuild from migrations + seed
 pnpm db:stop    # stop the containers
-pnpm db:types   # regenerate backend/src/supabase/database.types.ts from the schema
+pnpm db:types   # regenerate backend/src/database/database.types.ts (copied to frontend/src/types/database.ts)
 ```
+
+`pnpm run setup` needs the `run`: plain `pnpm setup` is a built-in pnpm command.
 
 We chose this over a hosted Supabase project for three reasons. Nobody needs a Supabase account or a free project slot. The URL and keys are the same on every machine, so `.env` can be generated instead of copied by hand. And the database is always rebuilt from the SQL in the repo, so a reviewer runs exactly the schema we committed.
 
@@ -281,7 +283,7 @@ Each home page (admin dashboard, tutor schedule, student My class) opens with a 
 
 There is also a dark theme (`.dark` in `index.css`): deep navy surfaces and sidebar, with Gold as the primary action colour. Users switch between light, dark and their device setting; the choice is saved in the browser, and a small script in `index.html` applies it before the app loads so the page doesn't flash.
 
-The logo (`assets/logo.png`) is the official Star Generation mark, used on the login, in the sidebar and as the favicon.
+The logo (`assets/logo.png`) is the official Star Generation mark, used on the login, in the sidebar and as the favicon. Three navy and gold illustrations in `assets/status/` mark the states that need more than a line of text: `empty.png` for empty lists, `not-found.png` for the 404 page and "not found" API errors, and `forbidden.png` for 401/403. `EmptyState` takes either a small icon or one of these illustrations.
 
 The code is organised by feature. `app/` only wires the app together; each business domain lives in its own folder under `features/`.
 
@@ -299,7 +301,7 @@ components/layout/    app sidebar (shadcn Sidebar; a sheet on mobile), app navba
                       toggle, breadcrumb, WIB date, theme toggle, account menu), user menu,
                       theme toggle; data passed in as props
 components/shared/    cross-feature pieces: StatusBadge, Money, WibDateTime, HoursRemaining,
-                      EmptyState, ErrorState, TableSkeleton, PageHeader, BrandLogo,
+                      EmptyState (icon or status illustration), ErrorState, TableSkeleton, PageHeader, BrandLogo,
                       FullPageLoader, ConfirmDialog, ReasonDialog (required reason or note),
                       DatePicker (calendar in a popover, value as YYYY-MM-DD),
                       DataPagination ("Showing 21–40 of 57" and page links), PageOutOfRange,
@@ -316,7 +318,7 @@ Rules:
 - A feature's folders are created only when they have content.
 - Other code imports a feature only through its `index.ts` (`@/features/auth`). oxlint's `no-restricted-imports` rejects deep imports.
 - `components/` and `lib/` never import from `app/` or `features/`.
-- UI is built from the shadcn primitives in `components/ui` (Card, Empty, Item, Alert, Spinner, Breadcrumb, Sidebar, InputGroup, ButtonGroup, Calendar, Tooltip, …). Nothing hand-rolls one of them; the shadcn files are only adjusted to the brand tokens (for example, Card uses the 6px radius and a border).
+- UI is built from the shadcn primitives in `components/ui` (Card, Empty, Item, Alert, Spinner, Breadcrumb, Sidebar, InputGroup, ButtonGroup, Calendar, Tooltip, …). Nothing hand-rolls one of them; the shadcn files are only adjusted to the brand tokens (for example, Card uses the 12px card radius, a border and `shadow-card`).
 - React context is used only for auth and theme. Server data always goes through TanStack Query; root query keys live in `lib/query-keys.ts` so a mutation in one feature can refresh another (marking an invoice paid refreshes students and the dashboard) without importing it.
 
 Routes are grouped by role behind a guard that reads the role from `profiles`. Each role has its own sidebar, so nobody sees links to pages they can't open.
@@ -329,7 +331,7 @@ Folders follow the domain, not the role. When roles see the same data differentl
 | `students` | `students-page` | | `my-classes-page` (seat, hours, upcoming lessons, approved logbooks) |
 | `invoices` | `invoices-page` | | `my-invoices-page` |
 | `lessons` | `all-lessons-page` | `schedule-page` | |
-| `logbooks` | `logbooks-page`, `logbook-review-page` | `logbook-editor-page` | `logbook-reader-page` |
+| `logbooks` | `logbooks-page`, `logbook-review-page` | `logbook-editor-page` (open a month up to a year back, write entries, submit) | `logbook-reader-page` |
 | `earnings` | | `earnings-page` | |
 
 Routing uses React Router, server data goes through TanStack Query, and forms use React Hook Form with Zod schemas that mirror the request bodies in [API.md](API.md).

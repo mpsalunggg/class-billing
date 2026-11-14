@@ -85,7 +85,7 @@ All three come from problems named in *How the business works*.
 
 **Problem:** nobody knows how many hours a student has left.
 
-**What it does:** students see "4.5 of 12 h left, about 3 more lessons, through 24 Nov". The admin sees bought, used and left for every student. The estimate uses the class's upcoming scheduled lessons.
+**What it does:** students see "4.5 h of 12 h left. Enough for 3 more lessons, through Tue, 24 Nov 2026." The admin sees bought, used and left for every student. The estimate uses the class's upcoming scheduled lessons.
 
 **Why this over other options:** reminders by email or WhatsApp would need a messaging provider set up. Showing the number where both sides already look solves most of the problem with no extra setup.
 
