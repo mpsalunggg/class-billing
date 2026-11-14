@@ -99,8 +99,9 @@ Formatting for display (Rp, WIB, "1.5 h") is the frontend's job.
 | `logbook_empty` | 409 | Add at least one entry before submitting. |
 | `missing_entries` | 409 | Every finished lesson this month needs an entry. |
 | `month_not_finished` | 409 | You can submit once the month has ended. |
+| `conflict` | 409 | This already exists. |
 
-`lesson_overlap` and `lesson_not_found` come from the API mapping a constraint or an empty result. All other codes are raised by the database as is.
+`lesson_overlap`, `conflict` and `lesson_not_found` come from the API mapping a constraint or an empty result. All other codes are raised by the database as is.
 
 ---
 
@@ -108,20 +109,22 @@ Formatting for display (Rp, WIB, "1.5 h") is the frontend's job.
 
 | | Method | Path | Roles |
 |---|---|---|---|
-| **Me** | `GET` | [`/me`](#get-me) | all |
-| | `GET` | [`/me/enrollments`](#get-meenrollments) | student |
-| **Users** | `GET` | [`/tutors`](#get-tutors) | admin |
-| | `GET` | [`/students`](#get-students) | admin |
+| **Health** | `GET` | [`/health`](#get-health) | public |
+| **Auth** | `GET` | [`/me`](#get-me) | all |
 | **Dashboard** | `GET` | [`/dashboard`](#get-dashboard) | admin |
 | **Classes** | `GET` | [`/classes/catalogue`](#get-classescatalogue) | student, admin |
 | | `GET` | [`/classes`](#get-classes) | admin, tutor |
 | | `GET` | [`/classes/:id`](#get-classesid) | admin, tutor, student |
 | | `POST` | [`/classes`](#post-classes) | admin |
 | | `PATCH` | [`/classes/:id`](#patch-classesid) | admin |
+| | `GET` | [`/tutors`](#get-tutors) | admin |
 | **Enrollments** | `POST` | [`/enrollments`](#post-enrollments) | student |
-| | `POST` | [`/enrollments/:id/renewal`](#post-enrollmentsidrenewal) | admin |
-| **Invoices** | `GET` | [`/invoices`](#get-invoices) | admin, student |
-| | `POST` | [`/invoices/:id/pay`](#post-invoicesidpay) | admin |
+| | `GET` | [`/enrollments/mine`](#get-enrollmentsmine) | student |
+| | `GET` | [`/students`](#get-students) | admin |
+| | `POST` | [`/enrollments/:id/renew`](#post-enrollmentsidrenew) | admin |
+| **Invoices** | `GET` | [`/invoices`](#get-invoices) | admin |
+| | `GET` | [`/invoices/mine`](#get-invoicesmine) | student |
+| | `POST` | [`/invoices/:id/mark-paid`](#post-invoicesidmark-paid) | admin |
 | | `POST` | [`/invoices/:id/void`](#post-invoicesidvoid) | admin |
 | **Lessons** | `GET` | [`/lessons`](#get-lessons) | admin, tutor, student |
 | | `POST` | [`/lessons`](#post-lessons) | tutor |
@@ -132,14 +135,25 @@ Formatting for display (Rp, WIB, "1.5 h") is the frontend's job.
 | | `PUT` | [`/logbooks/:id/entries/:lessonId`](#put-logbooksidentrieslessonid) | tutor |
 | | `DELETE` | [`/logbooks/:id/entries/:lessonId`](#delete-logbooksidentrieslessonid) | tutor |
 | | `POST` | [`/logbooks/:id/submit`](#post-logbooksidsubmit) | tutor |
-| | `GET` | [`/logbooks/:id/earnings-preview`](#get-logbooksidearnings-preview) | admin |
+| | `GET` | [`/logbooks/:id/preview`](#get-logbooksidpreview) | admin |
 | | `POST` | [`/logbooks/:id/request-changes`](#post-logbooksidrequest-changes) | admin |
 | | `POST` | [`/logbooks/:id/approve`](#post-logbooksidapprove) | admin |
 | **Earnings** | `GET` | [`/earnings`](#get-earnings) | tutor, admin |
+---
+
+## Health
+
+### `GET /health`
+
+**Public.** For uptime checks; needs no token.
+
+```json
+{ "data": { "status": "ok" } }
+```
 
 ---
 
-## Me
+## Auth
 
 ### `GET /me`
 
@@ -153,64 +167,6 @@ The signed-in user. The frontend uses `role` to pick the layout.
     "fullName": "Nadia Putri",
     "role": "admin"
   }
-}
-```
-
-### `GET /me/enrollments`
-
-**Student.** The student's classes, with seat status and hours. Used by "My class".
-
-```json
-{
-  "data": [
-    {
-      "enrollmentId": "e1…",
-      "status": "active",
-      "class": { "id": "f1…", "name": "English Conversation Group A", "tutorName": "Budi Santoso" },
-      "hours": { "bought": 12, "used": 7.5, "left": 4.5 },
-      "openInvoice": null
-    }
-  ]
-}
-```
-
-`status` is `pending` (seat held, invoice unpaid), `active` or `cancelled`. While `pending`, `openInvoice` holds the unpaid invoice (same shape as in [`GET /invoices`](#get-invoices)).
-
----
-
-## Users
-
-### `GET /tutors`
-
-**Admin.** Tutors for the class form.
-
-```json
-{ "data": [ { "id": "b1…", "fullName": "Budi Santoso" }, { "id": "b2…", "fullName": "Sari Wulandari" } ] }
-```
-
-### `GET /students`
-
-**Admin.** Every student with their enrollments and hours. Used by the Students page.
-
-```json
-{
-  "data": [
-    {
-      "id": "c1…",
-      "fullName": "Ayu Lestari",
-      "email": "student1@stargeneration.test",
-      "enrollments": [
-        {
-          "enrollmentId": "e1…",
-          "classId": "f1…",
-          "className": "English Conversation Group A",
-          "status": "active",
-          "hours": { "bought": 12, "used": 7.5, "left": 4.5 }
-        }
-      ]
-    },
-    { "id": "c3…", "fullName": "Dewi Anggraini", "email": "student3@stargeneration.test", "enrollments": [] }
-  ]
 }
 ```
 
@@ -324,6 +280,14 @@ What happens to existing students is described in [DECISIONS.md](DECISIONS.md#2-
 
 `200` with the class. Errors: `capacity_below_enrolled`, `tutor_role_required`, `tutor_schedule_clash`, `class_not_found`.
 
+### `GET /tutors`
+
+**Admin.** Tutors for the class form.
+
+```json
+{ "data": [ { "id": "b1…", "fullName": "Budi Santoso" }, { "id": "b2…", "fullName": "Sari Wulandari" } ] }
+```
+
 ---
 
 ## Enrollments
@@ -357,7 +321,53 @@ What happens to existing students is described in [DECISIONS.md](DECISIONS.md#2-
 
 Errors: `class_full`, `already_enrolled`, `class_not_found`.
 
-### `POST /enrollments/:id/renewal`
+### `GET /enrollments/mine`
+
+**Student.** The student's classes, with seat status and hours. Used by "My class".
+
+```json
+{
+  "data": [
+    {
+      "enrollmentId": "e1…",
+      "status": "active",
+      "class": { "id": "f1…", "name": "English Conversation Group A", "tutorName": "Budi Santoso" },
+      "hours": { "bought": 12, "used": 7.5, "left": 4.5 },
+      "openInvoice": null
+    }
+  ]
+}
+```
+
+`status` is `pending` (seat held, invoice unpaid), `active` or `cancelled`. While `pending`, `openInvoice` holds the unpaid invoice (same shape as in [`GET /invoices`](#get-invoices)).
+
+### `GET /students`
+
+**Admin.** Every student with their enrollments and hours. Used by the Students page.
+
+```json
+{
+  "data": [
+    {
+      "id": "c1…",
+      "fullName": "Ayu Lestari",
+      "email": "student1@stargeneration.test",
+      "enrollments": [
+        {
+          "enrollmentId": "e1…",
+          "classId": "f1…",
+          "className": "English Conversation Group A",
+          "status": "active",
+          "hours": { "bought": 12, "used": 7.5, "left": 4.5 }
+        }
+      ]
+    },
+    { "id": "c3…", "fullName": "Dewi Anggraini", "email": "student3@stargeneration.test", "enrollments": [] }
+  ]
+}
+```
+
+### `POST /enrollments/:id/renew`
 
 **Admin.** Issues a new package invoice at today's package size and student rate. No body.
 
@@ -369,7 +379,7 @@ Errors: `class_full`, `already_enrolled`, `class_not_found`.
 
 ### `GET /invoices`
 
-**Admin:** all invoices. **Student:** their own.
+**Admin.** All invoices.
 
 | Query | Values |
 |---|---|
@@ -398,7 +408,11 @@ Errors: `class_full`, `already_enrolled`, `class_not_found`.
 
 Newest first.
 
-### `POST /invoices/:id/pay`
+### `GET /invoices/mine`
+
+**Student.** The signed-in student's invoices, newest first. Same shape as `GET /invoices`, without `student`.
+
+### `POST /invoices/:id/mark-paid`
 
 **Admin.** Marks an unpaid invoice paid (payment is simulated). The student gets access straight away. No body.
 
@@ -572,7 +586,7 @@ Students never receive `lessonsWithoutEntry` or `reviewNote`.
 
 `200` with the logbook. Errors: `month_not_finished`, `logbook_empty`, `missing_entries`, `logbook_not_editable`.
 
-### `GET /logbooks/:id/earnings-preview`
+### `GET /logbooks/:id/preview`
 
 **Admin.** What the tutor will earn if this logbook is approved now, at the current tutor rate.
 
@@ -651,20 +665,20 @@ Students never receive `lessonsWithoutEntry` or `reviewNote`.
 
 1. `GET /classes/catalogue`, then pick a class with `seatsLeft > 0`.
 2. `POST /enrollments`, which returns an unpaid invoice.
-3. Admin: `GET /invoices?status=unpaid`, then `POST /invoices/:id/pay`.
-4. Student: `GET /me/enrollments` (now `active` with hours), then `GET /lessons` and `GET /logbooks`.
+3. Admin: `GET /invoices?status=unpaid`, then `POST /invoices/:id/mark-paid`.
+4. Student: `GET /enrollments/mine` (now `active` with hours), then `GET /lessons` and `GET /logbooks`.
 
 **A tutor's month**
 
 1. `POST /lessons` for each lesson (`POST /lessons/:id/cancel` if one is called off).
 2. After each lesson: `POST /logbooks` (first time in the month), then `PUT /logbooks/:id/entries/:lessonId`.
 3. After the month ends: `POST /logbooks/:id/submit`.
-4. Admin: `GET /logbooks/:id/earnings-preview`, then `POST /logbooks/:id/approve` or `POST /logbooks/:id/request-changes`.
+4. Admin: `GET /logbooks/:id/preview`, then `POST /logbooks/:id/approve` or `POST /logbooks/:id/request-changes`.
 5. On changes requested: the tutor edits entries and submits again.
 6. Tutor: `GET /earnings`.
 
 **Renewal**
 
 1. Admin sees `hours_low` in `GET /dashboard`.
-2. `POST /enrollments/:id/renewal`, which returns an unpaid invoice.
-3. `POST /invoices/:id/pay`, and the student's hours go up by one package.
+2. `POST /enrollments/:id/renew`, which returns an unpaid invoice.
+3. `POST /invoices/:id/mark-paid`, and the student's hours go up by one package.

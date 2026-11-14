@@ -17,14 +17,14 @@
 
 ## 2. Auth & layout
 
-- [ ] Login page (email + password, error message, no sign-up)
-- [ ] NestJS `SupabaseAuthGuard` + `RolesGuard`
-- [ ] NestJS per-request Supabase client (user's token) + Zod validation pipe
-- [ ] Frontend `lib/`: API client (Bearer token), Supabase auth client, IDR and WIB formatters
-- [ ] Route guard per role + redirect after login
-- [ ] Star Generation theme tokens (Navy, Gold, DM Sans, 6px)
-- [ ] Sidebar layout per role, user info, sign out
-- [ ] Shared components: `StatusBadge`, `Money`, `WibDateTime`, `HoursRemaining`, `EmptyState`
+- [x] Login page (email + password, error message, no sign-up)
+- [x] NestJS `SupabaseAuthGuard` + `RolesGuard`
+- [x] NestJS per-request Supabase client (user's token) + Zod validation pipe
+- [x] Frontend `lib/`: API client (Bearer token), Supabase auth client, IDR and WIB formatters
+- [x] Route guard per role + redirect after login
+- [x] Star Generation theme tokens (Navy, Gold, DM Sans, 6px)
+- [x] Sidebar layout per role, user info, sign out
+- [x] Shared components: `StatusBadge`, `Money`, `WibDateTime`, `HoursRemaining`, `EmptyState`
 
 ## 3. Admin
 
