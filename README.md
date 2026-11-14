@@ -7,18 +7,26 @@ Built with TypeScript, React, NestJS, Tailwind CSS and Supabase.
 ## Requirements
 
 - Node 22 (`nvm use` reads `.nvmrc`)
-- pnpm 10
+- pnpm 10 (`corepack enable` installs the version pinned in `package.json`)
 - Docker, running (Supabase runs locally in containers)
+- Free ports: 3000, 5173 and 54321–54323
 
 ## Setup
 
 ```bash
+git clone https://github.com/mpsalunggg/class-billing.git
+cd class-billing
+nvm use
 pnpm install
 pnpm run setup   # starts Supabase, applies migrations and seed, writes backend/.env and frontend/.env
 pnpm dev         # API on http://localhost:3000/api, web app on http://localhost:5173
 ```
 
+Then open http://localhost:5173 and sign in with one of the accounts below. The first `pnpm run setup` takes a few minutes while Docker pulls the Supabase images.
+
 Use `pnpm run setup`, not `pnpm setup`: the latter is a built-in pnpm command.
+
+Already set up before? After pulling new changes, run `pnpm install` and `pnpm db:reset` to apply new migrations and reload the seed.
 
 ## Seeded accounts
 
