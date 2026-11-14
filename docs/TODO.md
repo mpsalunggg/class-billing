@@ -7,7 +7,7 @@
 - [x] `pnpm setup` writes `.env` files for frontend and backend
 - [x] Migration: tables + enums
 - [x] Constraints: unique enrollment, `end > start`, no tutor overlap, 1 logbook/class/month, 1 entry/lesson
-- [x] Functions: `enroll_in_class`, `mark_invoice_paid`, `void_invoice`, `create_renewal_invoice`, `submit_logbook`, `approve_logbook`, `request_changes`
+- [x] Functions: `enroll_in_class`, `mark_invoice_paid`, `void_invoice`, `create_renewal_invoice`, `create_class`, `update_class`, `submit_logbook`, `approve_logbook`, `request_changes`
 - [x] Triggers: entry only for ended lesson, approved logbook read-only, lessons change only before start
 - [x] Class edits: capacity not below enrolled, tutor change rejected on schedule clash
 - [x] Views: `student_hour_balance` (counted from `paid_at`), `class_financials`, `class_catalogue`
@@ -28,14 +28,14 @@
 
 ## 3. Admin
 
-- [ ] Dashboard: unpaid invoices, active students, lessons this month, margin
-- [ ] "Needs your attention" list
-- [ ] Class profitability table
-- [ ] Classes: list, create, edit (rates, capacity, tutor, package hours)
-- [ ] Students: enrollment status, hours bought / used / left, issue renewal invoice
-- [ ] Invoices: filter, mark paid, void with reason
-- [ ] Schedules: all lessons per month, cancel with reason
-- [ ] Logbook review: entries, earnings preview, approve, request changes
+- [x] Dashboard: unpaid invoices, active students, lessons this month, margin
+- [x] "Needs your attention" list
+- [x] Class profitability table
+- [x] Classes: list, create, edit (rates, capacity, tutor, package hours)
+- [x] Students: enrollment status, hours bought / used / left, issue renewal invoice
+- [x] Invoices: filter, mark paid, void with reason
+- [x] Schedules: all lessons per month, cancel with reason
+- [x] Logbook review: entries, earnings preview, approve, request changes
 
 ## 4. Tutor
 

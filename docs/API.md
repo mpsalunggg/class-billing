@@ -39,7 +39,7 @@ The frontend switches on `error.code`. `message` is a default English text that 
 
 | Kind | Format | Example |
 |---|---|---|
-| IDs | UUID string | `"6f1c…"` |
+| IDs | UUID-shaped string; a malformed id returns `400 validation_failed` | `"6f1c…"` |
 | Money | number, whole rupiah | `1800000` |
 | Hours | number | `1.5` |
 | Timestamps | ISO 8601. Responses are UTC (`Z`); requests may use `+07:00` | `"2026-11-03T09:00:00Z"` |
@@ -68,8 +68,8 @@ Formatting for display (Rp, WIB, "1.5 h") is the frontend's job.
 | `unauthorized` | 401 | Please sign in again. |
 | `forbidden` | 403 | You don't have access to this. |
 | `validation_failed` | 400 | Some fields are invalid. (see `details`) |
-| `reason_required` | 400 | Please give a reason. |
-| `note_required` | 400 | Please say what needs fixing. |
+| `reason_required` | 400 | Please give a reason. (database guard; the API checks the body first and returns `validation_failed`) |
+| `note_required` | 400 | Please say what needs fixing. (database guard, as above) |
 | `class_not_found` | 404 | Class not found. |
 | `enrollment_not_found` | 404 | Enrollment not found. |
 | `invoice_not_found` | 404 | Invoice not found. |
@@ -200,7 +200,7 @@ The signed-in user. The frontend uses `role` to pick the layout.
 }
 ```
 
-`attention` is sorted by what blocks someone else: submitted logbooks, then unpaid invoices, then students running low. `hours_low` appears when the scheduled lessons ahead would use up the hours left; `runsOutOn` is the date of the last lesson those hours cover.
+`attention` is sorted by what blocks someone else: submitted logbooks, then unpaid invoices, then students running low. `hours_low` appears when the scheduled lessons ahead would use up the hours left; `runsOutOn` is the WIB date of the last lesson those hours cover, or `null` when the student has no hours left.
 
 ---
 
@@ -426,7 +426,7 @@ Newest first.
 { "reason": "Student withdrew before paying" }
 ```
 
-`200` with the invoice. Voiding the last open invoice of an enrollment cancels it and frees the seat. Errors: `reason_required`, `invoice_already_void`, `invoice_not_found`.
+`200` with the invoice. Voiding the last open invoice of an enrollment cancels it and frees the seat. Errors: `validation_failed` (no reason), `invoice_already_void`, `invoice_not_found`.
 
 ---
 
@@ -485,7 +485,7 @@ Sorted by `startAt`. `hasEntry` is only included for admins and tutors.
 { "reason": "Tutor sick" }
 ```
 
-`200` with the lesson. Errors: `reason_required`, `lesson_already_started`, `lesson_cancelled`, `lesson_not_found`.
+`200` with the lesson. Errors: `validation_failed` (no reason), `lesson_already_started`, `lesson_cancelled`, `lesson_not_found`.
 
 ---
 
@@ -603,7 +603,7 @@ Students never receive `lessonsWithoutEntry` or `reviewNote`.
 }
 ```
 
-`alreadyEarned` counts lessons that were already paid in an earlier approval and won't be paid again.
+`total` covers only lessons not paid yet. `alreadyEarned` counts lessons that were already paid in an earlier approval and won't be paid again.
 
 ### `POST /logbooks/:id/request-changes`
 
@@ -613,7 +613,7 @@ Students never receive `lessonsWithoutEntry` or `reviewNote`.
 { "note": "29 Oct: please don't name students individually in observations." }
 ```
 
-`200` with the logbook (`changes_requested`). Errors: `note_required`, `logbook_not_submitted`.
+`200` with the logbook (`changes_requested`). Errors: `validation_failed` (no note), `logbook_not_submitted`.
 
 ### `POST /logbooks/:id/approve`
 
