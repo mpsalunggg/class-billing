@@ -17,11 +17,14 @@ The REST API the frontend talks to. It is served by NestJS (`backend/`) and back
 
 ### Response envelope
 
-Every response has exactly one top-level key.
+A success has `data`; paginated lists also have `meta` (see [Pagination](#pagination)). An error has `error` only.
 
 ```jsonc
 // success
 { "data": { ... } }      // or an array
+
+// success, paginated list
+{ "data": [ ... ], "meta": { "page": 1, "pageSize": 20, "total": 57, "totalPages": 3 } }
 
 // error
 {
@@ -48,6 +51,37 @@ The frontend switches on `error.code`. `message` is a default English text that 
 | Field names | camelCase | `packageHours` |
 
 Formatting for display (Rp, WIB, "1.5 h") is the frontend's job.
+
+### Pagination
+
+Lists that grow without limit are paginated: [`GET /invoices`](#get-invoices), [`GET /invoices/mine`](#get-invoicesmine), [`GET /students`](#get-students) and [`GET /logbooks`](#get-logbooks).
+
+| Query | Values |
+|---|---|
+| `page` | optional, whole number ≥ 1, default `1` |
+| `pageSize` | optional, whole number 1–100, default `20` |
+
+They combine with the endpoint's own filters (`?status=unpaid&page=2`). A value out of range returns `400 validation_failed` with the field in `details`.
+
+```json
+{
+  "data": [ ... ],
+  "meta": { "page": 2, "pageSize": 20, "total": 57, "totalPages": 3 }
+}
+```
+
+- `total` counts every row matching the filters, not just this page. `totalPages` is `0` when there are none.
+- A page past the end returns `"data": []` with the real `total`, so the client can step back.
+- Each endpoint has a fixed sort order (stated on the endpoint), with a tie-breaker so rows never repeat or go missing between pages.
+
+Not paginated, on purpose:
+
+| Endpoint | Why |
+|---|---|
+| `/classes`, `/classes/catalogue`, `/tutors`, `/enrollments/mine` | Short reference lists, used whole in pickers and cards |
+| `/lessons` | Already bounded: callers filter by `month`, and students only see classes they've paid for |
+| `/earnings` | Its totals cover every lesson, so it is one summary, not a list of pages |
+| `/dashboard` | A fixed summary |
 
 ### Status codes
 
@@ -309,17 +343,22 @@ What happens to existing students is described in [DECISIONS.md](DECISIONS.md#2-
     "invoice": {
       "id": "i2…",
       "number": "INV-0002",
+      "student": { "id": "c2…", "fullName": "Rizky Pratama" },
+      "class": { "id": "f1…", "name": "English Conversation Group A" },
       "hours": 12,
       "rate": 150000,
       "amount": 1800000,
       "status": "unpaid",
-      "issuedAt": "2026-11-11T03:00:00Z"
+      "issuedAt": "2026-11-11T03:00:00Z",
+      "paidAt": null,
+      "paidBy": null,
+      "voidReason": null
     }
   }
 }
 ```
 
-Errors: `class_full`, `already_enrolled`, `class_not_found`.
+`invoice` has the same shape as in [`GET /invoices`](#get-invoices). Errors: `class_full`, `already_enrolled`, `class_not_found`.
 
 ### `GET /enrollments/mine`
 
@@ -333,17 +372,24 @@ Errors: `class_full`, `already_enrolled`, `class_not_found`.
       "status": "active",
       "class": { "id": "f1…", "name": "English Conversation Group A", "tutorName": "Budi Santoso" },
       "hours": { "bought": 12, "used": 7.5, "left": 4.5 },
-      "openInvoice": null
+      "openInvoice": null,
+      "estimate": { "lessonsLeft": 3, "runsOutOn": "2026-11-24" }
     }
   ]
 }
 ```
 
-`status` is `pending` (seat held, invoice unpaid), `active` or `cancelled`. While `pending`, `openInvoice` holds the unpaid invoice (same shape as in [`GET /invoices`](#get-invoices)).
+- `status` is `pending` (seat held, first invoice unpaid) or `active`. Cancelled enrollments are left out.
+- `openInvoice` is any unpaid invoice for the class: the first package while `pending`, or a renewal. Same shape as in [`GET /invoices/mine`](#get-invoicesmine).
+- `estimate` is set when the scheduled lessons ahead use up the hours left: how many of them the hours still cover, and the WIB date of the last one. `null` otherwise, and always while `pending`. When `left` is `0` it is `{ "lessonsLeft": 0, "runsOutOn": null }`.
 
 ### `GET /students`
 
-**Admin.** Every student with their enrollments and hours. Used by the Students page.
+**Admin.** Every student with their enrollments and hours, sorted by name. Used by the Students page. [Paginated](#pagination).
+
+| Query | Values |
+|---|---|
+| `page`, `pageSize` | optional, see [Pagination](#pagination) |
 
 ```json
 {
@@ -363,7 +409,8 @@ Errors: `class_full`, `already_enrolled`, `class_not_found`.
       ]
     },
     { "id": "c3…", "fullName": "Dewi Anggraini", "email": "student3@stargeneration.test", "enrollments": [] }
-  ]
+  ],
+  "meta": { "page": 1, "pageSize": 20, "total": 2, "totalPages": 1 }
 }
 ```
 
@@ -379,11 +426,12 @@ Errors: `class_full`, `already_enrolled`, `class_not_found`.
 
 ### `GET /invoices`
 
-**Admin.** All invoices.
+**Admin.** All invoices, newest first. [Paginated](#pagination).
 
 | Query | Values |
 |---|---|
 | `status` | optional: `unpaid`, `paid`, `void` |
+| `page`, `pageSize` | optional, see [Pagination](#pagination) |
 
 ```json
 {
@@ -402,15 +450,14 @@ Errors: `class_full`, `already_enrolled`, `class_not_found`.
       "paidBy": { "id": "a1…", "fullName": "Nadia Putri" },
       "voidReason": null
     }
-  ]
+  ],
+  "meta": { "page": 1, "pageSize": 20, "total": 1, "totalPages": 1 }
 }
 ```
 
-Newest first.
-
 ### `GET /invoices/mine`
 
-**Student.** The signed-in student's invoices, newest first. Same shape as `GET /invoices`, without `student`.
+**Student.** The signed-in student's invoices, newest first. [Paginated](#pagination) (`page`, `pageSize`). Same shape as `GET /invoices`, without `student`.
 
 ### `POST /invoices/:id/mark-paid`
 
@@ -495,13 +542,14 @@ A logbook's `status` moves `draft` → `submitted` → `approved`, or `submitted
 
 ### `GET /logbooks`
 
-**Admin:** all. **Tutor:** their classes. **Student:** approved logbooks of classes they've paid for.
+**Admin:** all. **Tutor:** their classes. **Student:** approved logbooks of classes they've paid for. Newest month first. [Paginated](#pagination).
 
 | Query | Values |
 |---|---|
 | `classId` | optional |
 | `month` | optional, `YYYY-MM` |
 | `status` | optional |
+| `page`, `pageSize` | optional, see [Pagination](#pagination). The tutor's logbook picker and the student's class page ask for `pageSize=100`, a few years of months. |
 
 ```json
 {
@@ -514,7 +562,8 @@ A logbook's `status` moves `draft` → `submitted` → `approved`, or `submitted
       "entryCount": 4,
       "reviewNote": null
     }
-  ]
+  ],
+  "meta": { "page": 1, "pageSize": 20, "total": 1, "totalPages": 1 }
 }
 ```
 
@@ -655,6 +704,7 @@ Students never receive `lessonsWithoutEntry` or `reviewNote`.
 
 - `earnedToDate`: approved earnings, at the rate locked in at approval.
 - `waitingForApproval`: lessons in submitted logbooks, at today's rate.
+- `tutorRate`: the rate in force right now, taken from the tutor's class with the most recent lesson (the first of their classes when there is no lesson yet). It is the rate used for the lessons still waiting for approval, not a historic one.
 - Student rates never appear here.
 
 ---

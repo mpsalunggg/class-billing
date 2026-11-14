@@ -36,28 +36,29 @@
 - [x] Invoices: filter, mark paid, void with reason
 - [x] Schedules: all lessons per month, cancel with reason
 - [x] Logbook review: entries, earnings preview, approve, request changes
+- [x] Pagination on invoice, student and logbook lists (page kept in the URL)
 
 ## 4. Tutor
 
-- [ ] Schedule: next lesson, monthly list
-- [ ] Schedule lesson (overlap check, WIB)
-- [ ] Cancel lesson with reason (before it starts)
-- [ ] Logbook: write / edit entries for ended lessons
-- [ ] Finalise and submit; fix after changes requested
-- [ ] Earnings: earned, waiting for approval, per lesson (no student rates)
+- [x] Schedule: next lesson, monthly list
+- [x] Schedule lesson (overlap check, WIB)
+- [x] Cancel lesson with reason (before it starts)
+- [x] Logbook: write / edit entries for ended lessons
+- [x] Finalise and submit; fix after changes requested
+- [x] Earnings: earned, waiting for approval, per lesson (no student rates)
 
 ## 5. Student
 
-- [ ] Find a class: seats left, price, enroll → invoice
-- [ ] Full class: enroll disabled
-- [ ] My class (unpaid): seat reserved, waiting for payment
-- [ ] My class (paid): hours left, upcoming lessons
-- [ ] Approved logbooks only
-- [ ] Invoices list
+- [x] Find a class: seats left, price, enroll → invoice
+- [x] Full class: enroll disabled
+- [x] My class (unpaid): seat reserved, waiting for payment
+- [x] My class (paid): hours left, upcoming lessons
+- [x] Approved logbooks only
+- [x] Invoices list
 
 ## 6. Submission
 
-- [ ] `README.md`: setup from fresh clone + seeded logins
+- [x] `README.md`: setup from fresh clone + seeded logins
 - [ ] `ARCHITECTURE.md` matches the final code
 - [ ] `DECISIONS.md`: 5 open decisions, improvements, next day
 - [x] `API.md`: API contract for the frontend
