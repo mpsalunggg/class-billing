@@ -48,7 +48,7 @@ Supabase is made of about eight services: Postgres, Auth, the REST layer, an API
 | 54322 | PostgreSQL | Docker |
 | 54323 | Supabase Studio, a web UI to browse tables and users | Docker |
 
-Services we don't use (email testing, Storage, Realtime, Edge Functions) are turned off in `config.toml`, so they don't start.
+Services we don't use (email testing, Storage, Realtime, Edge Functions, Analytics) are turned off in `config.toml`, so they don't start.
 
 The whole lifecycle is four commands:
 
@@ -61,7 +61,7 @@ pnpm db:stop    # stop the containers
 
 We chose this over a hosted Supabase project for three reasons. Nobody needs a Supabase account or a free project slot. The URL and keys are the same on every machine, so `.env` can be generated instead of copied by hand. And the database is always rebuilt from the SQL in the repo, so a reviewer runs exactly the schema we committed.
 
-You need Node, pnpm and Docker Desktop (running) on the machine. Nothing else.
+You need Node 22 (see `.nvmrc`), pnpm and Docker Desktop (running) on the machine. Nothing else.
 
 ## Authentication
 
@@ -188,7 +188,7 @@ erDiagram
 
 Two numbers are calculated rather than stored, so they can't fall out of sync:
 
-- **Hours left per student** (`student_hour_balance` view): hours bought on paid invoices, minus the hours of finished, non-cancelled lessons since their invoice was paid.
+- **Hours left per student** (`student_hour_balance` view): hours bought on all paid invoices, minus the hours of finished, non-cancelled lessons since the first invoice was paid. It never goes below zero: lessons after the hours run out aren't counted until a renewal is paid.
 - **Class margin** (`class_financials` view): what students paid, minus what the tutor earned.
 
 ## Where business rules live, and why
