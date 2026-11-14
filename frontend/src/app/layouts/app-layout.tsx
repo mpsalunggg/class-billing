@@ -2,7 +2,7 @@ import { Outlet, useLocation } from "react-router"
 import { AppNavbar } from "@/components/layout/app-navbar"
 import { AppSidebar } from "@/components/layout/app-sidebar"
 import { useAuth } from "@/features/auth"
-import { ROLE_HOME } from "../router/routes"
+import { ROLE_HOME } from "@/lib/routes"
 import { findNavItem, NAV_ITEMS, ROLE_LABEL } from "./nav-items"
 
 export function AppLayout() {

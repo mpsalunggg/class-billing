@@ -1,8 +1,13 @@
 import type { RouteObject } from "react-router"
+import { ClassesPage } from "@/features/classes"
+import { DashboardPage } from "@/features/dashboard"
+import { InvoicesPage } from "@/features/invoices"
+import { AllLessonsPage } from "@/features/lessons"
+import { LogbookReviewPage, LogbooksPage } from "@/features/logbooks"
+import { StudentsPage } from "@/features/students"
+import { ROUTES } from "@/lib/routes"
 import { AppLayout } from "../layouts/app-layout"
-import { PlaceholderPage } from "../pages/placeholder-page"
 import { RequireRole } from "./guards/require-role"
-import { ROUTES } from "./routes"
 
 export const adminRoutes: RouteObject = {
   path: ROUTES.admin.home,
@@ -11,12 +16,13 @@ export const adminRoutes: RouteObject = {
     {
       element: <AppLayout />,
       children: [
-        { index: true, element: <PlaceholderPage /> },
-        { path: ROUTES.admin.classes, element: <PlaceholderPage /> },
-        { path: ROUTES.admin.students, element: <PlaceholderPage /> },
-        { path: ROUTES.admin.invoices, element: <PlaceholderPage /> },
-        { path: ROUTES.admin.schedules, element: <PlaceholderPage /> },
-        { path: ROUTES.admin.logbooks, element: <PlaceholderPage /> },
+        { index: true, element: <DashboardPage /> },
+        { path: ROUTES.admin.classes, element: <ClassesPage /> },
+        { path: ROUTES.admin.students, element: <StudentsPage /> },
+        { path: ROUTES.admin.invoices, element: <InvoicesPage /> },
+        { path: ROUTES.admin.schedules, element: <AllLessonsPage /> },
+        { path: ROUTES.admin.logbooks, element: <LogbooksPage /> },
+        { path: `${ROUTES.admin.logbooks}/:logbookId`, element: <LogbookReviewPage /> },
       ],
     },
   ],

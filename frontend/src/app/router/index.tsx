@@ -7,7 +7,7 @@ import { adminRoutes } from "./admin.routes"
 import { RedirectByRole } from "./guards/redirect-by-role"
 import { RequireAuth } from "./guards/require-auth"
 import { RequireGuest } from "./guards/require-guest"
-import { ROUTES } from "./routes"
+import { ROUTES } from "@/lib/routes"
 import { studentRoutes } from "./student.routes"
 import { tutorRoutes } from "./tutor.routes"
 

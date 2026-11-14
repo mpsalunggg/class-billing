@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import type { Role } from "@/types/api"
-import { ROUTES } from "../router/routes"
+import { ROUTES } from "@/lib/routes"
 
 export interface NavItem {
   label: string

@@ -9,6 +9,7 @@ export const ROUTES = {
     invoices: "/admin/invoices",
     schedules: "/admin/schedules",
     logbooks: "/admin/logbooks",
+    logbook: (id: string) => `/admin/logbooks/${id}`,
   },
   tutor: {
     home: "/tutor",
