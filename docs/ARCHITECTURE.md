@@ -223,11 +223,13 @@ Our rule of thumb: if breaking a rule would lose money or leak data, the databas
 
 ## Backend structure (`backend/src`)
 
-Each module follows `controller → service → Supabase`. Input is validated with Zod schemas through `StandardSchemaValidationPipe`.
+Each module follows `controller → service → Supabase`. Input is validated with Zod schemas through `StandardSchemaValidationPipe`. The full request and response contract is in [API.md](API.md).
 
 ```
 auth/        SupabaseAuthGuard (verify JWT), RolesGuard, @CurrentUser()
 supabase/    per-request client created with the user's access token
+users/       me, my enrollments, tutors and students lists (admin)
+dashboard/   admin landing page: stats, needs-attention list, class profitability
 classes/     admin CRUD, open-class catalogue for students
 enrollments/ enroll (calls enroll_in_class), list
 invoices/    list, mark paid / void (admin)

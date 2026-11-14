@@ -60,3 +60,4 @@
 - [ ] `README.md`: setup from fresh clone + seeded logins
 - [ ] `ARCHITECTURE.md` matches the final code
 - [ ] `DECISIONS.md`: 5 open decisions, improvements, next day
+- [x] `API.md`: API contract for the frontend
