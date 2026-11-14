@@ -23,6 +23,9 @@ export interface InvoiceDto {
   voidReason: string | null;
 }
 
+/** A student's own invoice: no `student`, it's always them. */
+export type MyInvoiceDto = Omit<InvoiceDto, 'student'>;
+
 export interface InvoiceRow {
   id: string;
   number: number;
@@ -61,4 +64,9 @@ export function toInvoiceDto(row: InvoiceRow): InvoiceDto {
     paidBy: row.paid_by_profile ? { id: row.paid_by_profile.id, fullName: row.paid_by_profile.full_name } : null,
     voidReason: row.void_reason,
   };
+}
+
+export function toMyInvoiceDto(row: InvoiceRow): MyInvoiceDto {
+  const { student: _student, ...invoice } = toInvoiceDto(row);
+  return invoice;
 }

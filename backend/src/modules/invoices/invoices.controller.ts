@@ -7,6 +7,8 @@ import { InvoicesService } from './invoices.service.js';
 import {
   type ListInvoicesQuery,
   listInvoicesSchema,
+  type ListMyInvoicesQuery,
+  listMyInvoicesSchema,
   type VoidInvoiceInput,
   voidInvoiceSchema,
 } from './schemas/invoice.schema.js';
@@ -19,6 +21,12 @@ export class InvoicesController {
   @Roles('admin')
   list(@CurrentUser() user: AuthUser, @Query({ schema: listInvoicesSchema }) query: ListInvoicesQuery) {
     return this.invoices.list(user, query);
+  }
+
+  @Get('mine')
+  @Roles('student')
+  mine(@CurrentUser() user: AuthUser, @Query({ schema: listMyInvoicesSchema }) query: ListMyInvoicesQuery) {
+    return this.invoices.listMine(user, query);
   }
 
   @Post(':id/mark-paid')

@@ -1,12 +1,17 @@
-import { Body, Controller, Get, HttpCode, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, Post, Put, Query, Res } from '@nestjs/common';
+import type { Response } from 'express';
 import { CurrentUser } from '../../common/decorators/current-user.decorator.js';
 import { Roles } from '../../common/decorators/roles.decorator.js';
 import { idSchema } from '../../common/schemas/id.schema.js';
 import type { AuthUser } from '../../common/types/auth-user.js';
 import { LogbooksService } from './logbooks.service.js';
 import {
+  type CreateLogbookInput,
+  createLogbookSchema,
   type ListLogbooksQuery,
   listLogbooksSchema,
+  type LogbookEntryInput,
+  logbookEntrySchema,
   type RequestChangesInput,
   requestChangesSchema,
 } from './schemas/logbook.schema.js';
@@ -23,6 +28,48 @@ export class LogbooksController {
   @Get(':id')
   get(@CurrentUser() user: AuthUser, @Param('id', { schema: idSchema }) id: string) {
     return this.logbooks.get(user, id);
+  }
+
+  @Post()
+  @Roles('tutor')
+  async create(
+    @CurrentUser() user: AuthUser,
+    @Body({ schema: createLogbookSchema }) body: CreateLogbookInput,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { logbook, created } = await this.logbooks.create(user, body);
+    res.status(created ? 201 : 200);
+    return logbook;
+  }
+
+  @Put(':id/entries/:lessonId')
+  @Roles('tutor')
+  @HttpCode(200)
+  saveEntry(
+    @CurrentUser() user: AuthUser,
+    @Param('id', { schema: idSchema }) id: string,
+    @Param('lessonId', { schema: idSchema }) lessonId: string,
+    @Body({ schema: logbookEntrySchema }) body: LogbookEntryInput,
+  ) {
+    return this.logbooks.saveEntry(user, id, lessonId, body);
+  }
+
+  @Delete(':id/entries/:lessonId')
+  @Roles('tutor')
+  @HttpCode(200)
+  deleteEntry(
+    @CurrentUser() user: AuthUser,
+    @Param('id', { schema: idSchema }) id: string,
+    @Param('lessonId', { schema: idSchema }) lessonId: string,
+  ) {
+    return this.logbooks.deleteEntry(user, id, lessonId);
+  }
+
+  @Post(':id/submit')
+  @Roles('tutor')
+  @HttpCode(200)
+  submit(@CurrentUser() user: AuthUser, @Param('id', { schema: idSchema }) id: string) {
+    return this.logbooks.submit(user, id);
   }
 
   @Get(':id/preview')

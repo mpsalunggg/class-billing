@@ -1,9 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { ApiError } from '../../common/errors/api-error.js';
+import { type Page, pageRange, toPage } from '../../common/pagination/page.js';
 import type { AuthUser } from '../../common/types/auth-user.js';
 import { SupabaseService } from '../../supabase/supabase.service.js';
-import { type InvoiceDto, type InvoiceRow, toInvoiceDto } from './invoices.mapper.js';
-import type { ListInvoicesQuery, VoidInvoiceInput } from './schemas/invoice.schema.js';
+import { type InvoiceDto, type InvoiceRow, type MyInvoiceDto, toInvoiceDto, toMyInvoiceDto } from './invoices.mapper.js';
+import type { ListInvoicesQuery, ListMyInvoicesQuery, VoidInvoiceInput } from './schemas/invoice.schema.js';
 
 const INVOICE_COLUMNS = `
   id, number, hours, rate_snapshot, amount, status, created_at, paid_at, void_reason,
@@ -18,17 +19,42 @@ const INVOICE_COLUMNS = `
 export class InvoicesService {
   constructor(private readonly supabase: SupabaseService) {}
 
-  async list(user: AuthUser, { status }: ListInvoicesQuery): Promise<InvoiceDto[]> {
+  async list(user: AuthUser, { status, ...page }: ListInvoicesQuery): Promise<Page<InvoiceDto>> {
     let query = this.supabase
       .forUser(user.accessToken)
       .from('invoices')
-      .select(INVOICE_COLUMNS)
-      .order('created_at', { ascending: false });
+      .select(INVOICE_COLUMNS, { count: 'exact' })
+      .order('created_at', { ascending: false })
+      .order('number', { ascending: false });
     if (status) query = query.eq('status', status);
 
-    const { data, error } = await query.overrideTypes<InvoiceRow[], { merge: false }>();
+    const result = await query.range(...pageRange(page)).overrideTypes<InvoiceRow[], { merge: false }>();
+    return toPage(result, page).map(toInvoiceDto);
+  }
+
+  // RLS returns only the signed-in student's own invoices.
+  async listMine(user: AuthUser, page: ListMyInvoicesQuery): Promise<Page<MyInvoiceDto>> {
+    const result = await this.supabase
+      .forUser(user.accessToken)
+      .from('invoices')
+      .select(INVOICE_COLUMNS, { count: 'exact' })
+      .order('created_at', { ascending: false })
+      .order('number', { ascending: false })
+      .range(...pageRange(page))
+      .overrideTypes<InvoiceRow[], { merge: false }>();
+    return toPage(result, page).map(toMyInvoiceDto);
+  }
+
+  /** The signed-in student's unpaid invoices: at most one per enrollment, so never paged. */
+  async unpaidMine(user: AuthUser): Promise<MyInvoiceDto[]> {
+    const { data, error } = await this.supabase
+      .forUser(user.accessToken)
+      .from('invoices')
+      .select(INVOICE_COLUMNS)
+      .eq('status', 'unpaid')
+      .overrideTypes<InvoiceRow[], { merge: false }>();
     if (error) throw error;
-    return data.map(toInvoiceDto);
+    return data.map(toMyInvoiceDto);
   }
 
   async get(user: AuthUser, id: string): Promise<InvoiceDto> {

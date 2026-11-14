@@ -5,6 +5,7 @@ import { ConfigModule } from './config/config.module.js';
 import { HealthModule } from './health/health.module.js';
 import { ClassesModule } from './modules/classes/classes.module.js';
 import { DashboardModule } from './modules/dashboard/dashboard.module.js';
+import { EarningsModule } from './modules/earnings/earnings.module.js';
 import { EnrollmentsModule } from './modules/enrollments/enrollments.module.js';
 import { InvoicesModule } from './modules/invoices/invoices.module.js';
 import { LessonsModule } from './modules/lessons/lessons.module.js';
@@ -30,6 +31,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     InvoicesModule,
     LessonsModule,
     LogbooksModule,
+    EarningsModule,
   ],
 })
 export class AppModule {}

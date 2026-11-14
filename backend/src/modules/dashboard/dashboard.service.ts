@@ -12,7 +12,7 @@ import {
   type DashboardStats,
   sortAttention,
 } from './dashboard.mapper.js';
-import { estimateRunOut } from './run-out.js';
+import { estimateRunOut } from '../../common/utils/run-out.js';
 
 const DAY_MS = 86_400_000;
 

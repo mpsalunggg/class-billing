@@ -7,6 +7,8 @@ import { LessonsService } from './lessons.service.js';
 import {
   type CancelLessonInput,
   cancelLessonSchema,
+  type CreateLessonInput,
+  createLessonSchema,
   type ListLessonsQuery,
   listLessonsSchema,
 } from './schemas/lesson.schema.js';
@@ -18,6 +20,12 @@ export class LessonsController {
   @Get()
   list(@CurrentUser() user: AuthUser, @Query({ schema: listLessonsSchema }) query: ListLessonsQuery) {
     return this.lessons.list(user, query);
+  }
+
+  @Post()
+  @Roles('tutor')
+  schedule(@CurrentUser() user: AuthUser, @Body({ schema: createLessonSchema }) body: CreateLessonInput) {
+    return this.lessons.schedule(user, body);
   }
 
   @Post(':id/cancel')

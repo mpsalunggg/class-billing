@@ -1,5 +1,7 @@
+import type { RunOut } from '../../common/utils/run-out.js';
 import { toNumber } from '../../common/utils/numbers.js';
 import type { Database } from '../../database/database.types.js';
+import type { MyInvoiceDto } from '../invoices/invoices.mapper.js';
 
 type EnrollmentStatus = Database['public']['Enums']['enrollment_status'];
 
@@ -66,5 +68,38 @@ export function toStudentDto(row: StudentRow, balances: Map<string, BalanceRow>)
       status: e.status,
       hours: toHoursDto(balances.get(e.id)),
     })),
+  };
+}
+
+export interface MyEnrollmentDto {
+  enrollmentId: string;
+  status: EnrollmentStatus;
+  class: { id: string; name: string; tutorName: string };
+  hours: HoursDto;
+  /** Any unpaid invoice: the first package (seat held) or a renewal. */
+  openInvoice: MyInvoiceDto | null;
+  /** Set when the scheduled lessons ahead use up the hours left. */
+  estimate: { lessonsLeft: number; runsOutOn: string | null } | null;
+}
+
+export interface MyEnrollmentRow {
+  id: string;
+  status: EnrollmentStatus;
+  class: { id: string; name: string; tutor: { full_name: string } | null } | null;
+}
+
+export function toMyEnrollmentDto(
+  row: MyEnrollmentRow,
+  balance: BalanceRow | undefined,
+  openInvoice: MyInvoiceDto | null,
+  runOut: RunOut | null,
+): MyEnrollmentDto {
+  return {
+    enrollmentId: row.id,
+    status: row.status,
+    class: { id: row.class?.id ?? '', name: row.class?.name ?? '', tutorName: row.class?.tutor?.full_name ?? '' },
+    hours: toHoursDto(balance),
+    openInvoice,
+    estimate: runOut?.low ? { lessonsLeft: runOut.lessonsCovered, runsOutOn: runOut.runsOutOn } : null,
   };
 }
