@@ -3,6 +3,12 @@ import { createObserveModule } from '@nestjs/observe';
 import { AuthModule } from './auth/auth.module.js';
 import { ConfigModule } from './config/config.module.js';
 import { HealthModule } from './health/health.module.js';
+import { ClassesModule } from './modules/classes/classes.module.js';
+import { DashboardModule } from './modules/dashboard/dashboard.module.js';
+import { EnrollmentsModule } from './modules/enrollments/enrollments.module.js';
+import { InvoicesModule } from './modules/invoices/invoices.module.js';
+import { LessonsModule } from './modules/lessons/lessons.module.js';
+import { LogbooksModule } from './modules/logbooks/logbooks.module.js';
 import { SupabaseModule } from './supabase/supabase.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -18,6 +24,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     SupabaseModule,
     AuthModule,
     HealthModule,
+    DashboardModule,
+    ClassesModule,
+    EnrollmentsModule,
+    InvoicesModule,
+    LessonsModule,
+    LogbooksModule,
   ],
 })
 export class AppModule {}

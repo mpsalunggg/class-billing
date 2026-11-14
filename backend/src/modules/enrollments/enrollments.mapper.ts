@@ -1,0 +1,70 @@
+import { toNumber } from '../../common/utils/numbers.js';
+import type { Database } from '../../database/database.types.js';
+
+type EnrollmentStatus = Database['public']['Enums']['enrollment_status'];
+
+export interface HoursDto {
+  bought: number;
+  used: number;
+  left: number;
+}
+
+export interface StudentEnrollmentDto {
+  enrollmentId: string;
+  classId: string;
+  className: string;
+  status: EnrollmentStatus;
+  hours: HoursDto;
+}
+
+export interface StudentDto {
+  id: string;
+  fullName: string;
+  email: string;
+  enrollments: StudentEnrollmentDto[];
+}
+
+export interface StudentRow {
+  id: string;
+  full_name: string;
+  email: string;
+  enrollments: {
+    id: string;
+    class_id: string;
+    status: EnrollmentStatus;
+    class: { name: string } | null;
+  }[];
+}
+
+export interface BalanceRow {
+  enrollment_id: string | null;
+  hours_bought: number | string | null;
+  hours_used: number | string | null;
+  hours_left: number | string | null;
+}
+
+const NO_HOURS: HoursDto = { bought: 0, used: 0, left: 0 };
+
+export function toHoursDto(balance: BalanceRow | undefined): HoursDto {
+  if (!balance) return NO_HOURS;
+  return {
+    bought: toNumber(balance.hours_bought),
+    used: toNumber(balance.hours_used),
+    left: toNumber(balance.hours_left),
+  };
+}
+
+export function toStudentDto(row: StudentRow, balances: Map<string, BalanceRow>): StudentDto {
+  return {
+    id: row.id,
+    fullName: row.full_name,
+    email: row.email,
+    enrollments: row.enrollments.map((e) => ({
+      enrollmentId: e.id,
+      classId: e.class_id,
+      className: e.class?.name ?? '',
+      status: e.status,
+      hours: toHoursDto(balances.get(e.id)),
+    })),
+  };
+}
