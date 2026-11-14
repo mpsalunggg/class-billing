@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatHours, formatWibDate, formatWibRange } from "@/lib/format"
 import { cn } from "@/lib/utils"
@@ -11,7 +12,7 @@ export function LessonsTable({ lessons, onCancel }: { lessons: Lesson[]; onCance
   const [now] = useState(() => Date.now())
 
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="gap-0 py-0">
       <Table>
         <TableHeader>
           <TableRow>
@@ -58,7 +59,7 @@ export function LessonsTable({ lessons, onCancel }: { lessons: Lesson[]; onCance
           })}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   )
 }
 

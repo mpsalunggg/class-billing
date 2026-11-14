@@ -1,6 +1,7 @@
 import { ChevronRight } from "lucide-react"
 import { Link } from "react-router"
 import { StatusBadge } from "@/components/shared/status-badge"
+import { Card } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatMonth } from "@/lib/format"
 import { ROUTES } from "@/lib/routes"
@@ -8,7 +9,7 @@ import type { LogbookSummary } from "../api/logbooks.api"
 
 export function LogbooksTable({ logbooks }: { logbooks: LogbookSummary[] }) {
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="gap-0 py-0">
       <Table>
         <TableHeader>
           <TableRow>
@@ -40,6 +41,6 @@ export function LogbooksTable({ logbooks }: { logbooks: LogbookSummary[] }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   )
 }

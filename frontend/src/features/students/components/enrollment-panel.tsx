@@ -2,6 +2,7 @@ import { CalendarClock, ChevronRight, CircleAlert, ClipboardList, Hourglass } fr
 import { Fragment } from "react"
 import { Link } from "react-router"
 import { HoursRemaining } from "@/components/shared/hours-remaining"
+import { IconTile } from "@/components/shared/icon-tile"
 import { StatusBadge } from "@/components/shared/status-badge"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -10,6 +11,7 @@ import type { Lesson } from "@/features/lessons"
 import type { LogbookSummary } from "@/features/logbooks"
 import { formatHours, formatIdr, formatMonth, formatWibDate, formatWibRange } from "@/lib/format"
 import { ROUTES } from "@/lib/routes"
+import { toneFor } from "@/lib/tone"
 import type { MyEnrollment } from "../api/students.api"
 
 interface EnrollmentPanelProps {
@@ -27,8 +29,13 @@ export function EnrollmentPanel({ enrollment, upcoming, logbooks }: EnrollmentPa
   return (
     <Card>
       <CardHeader className="border-b">
-        <CardTitle className="font-semibold">{cls.name}</CardTitle>
-        <CardDescription>with {cls.tutorName}</CardDescription>
+        <div className="flex items-center gap-3">
+          <IconTile label={cls.name} tone={toneFor(cls.name)} />
+          <div className="min-w-0 space-y-0.5">
+            <CardTitle className="font-semibold">{cls.name}</CardTitle>
+            <CardDescription>with {cls.tutorName}</CardDescription>
+          </div>
+        </div>
         <CardAction>
           <StatusBadge status={enrollment.status} />
         </CardAction>

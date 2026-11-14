@@ -5,9 +5,14 @@ const wibDay = new Intl.DateTimeFormat("en-CA", {
   day: "2-digit",
 })
 
+/** "2026-11": the WIB month a timestamp falls in. */
+export function wibMonthOf(iso: string): string {
+  return wibDay.format(new Date(iso)).slice(0, 7)
+}
+
 /** "2026-11": the current month in WIB. */
 export function currentWibMonth(): string {
-  return wibDay.format(new Date()).slice(0, 7)
+  return wibMonthOf(new Date().toISOString())
 }
 
 /** "2026-11" + 1 → "2026-12". */

@@ -1,6 +1,7 @@
 import { Money } from "@/components/shared/money"
 import { StatusBadge } from "@/components/shared/status-badge"
 import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatHours, formatWibDate, formatWibTime } from "@/lib/format"
 import type { Invoice } from "../api/invoices.api"
@@ -13,7 +14,7 @@ interface InvoicesTableProps {
 
 export function InvoicesTable({ invoices, onMarkPaid, onVoid }: InvoicesTableProps) {
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="gap-0 py-0">
       <Table>
         <TableHeader>
           <TableRow>
@@ -66,7 +67,7 @@ export function InvoicesTable({ invoices, onMarkPaid, onVoid }: InvoicesTablePro
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   )
 }
 

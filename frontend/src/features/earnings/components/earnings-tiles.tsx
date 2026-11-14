@@ -1,4 +1,5 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { BadgeDollarSign, Clock, Wallet } from "lucide-react"
+import { StatCard } from "@/components/shared/stat-card"
 import { formatIdr } from "@/lib/format"
 import type { Earnings } from "../api/earnings.api"
 
@@ -13,16 +14,22 @@ export function EarningsTiles({ earnings }: EarningsTilesProps) {
 
   const tiles = [
     {
+      icon: Wallet,
+      tone: "success" as const,
       label: "Earned to date",
       value: formatIdr(summary.earnedToDate),
       meta: "From approved logbooks",
     },
     {
+      icon: Clock,
+      tone: "gold" as const,
       label: "Waiting for approval",
       value: formatIdr(summary.waitingForApproval),
       meta: summary.waitingForApproval === 0 ? "Nothing waiting" : "Submitted, not approved yet",
     },
     {
+      icon: BadgeDollarSign,
+      tone: "navy" as const,
       label: "Your rate",
       value: formatIdr(tutorRate),
       meta: className ? `per hour, ${className}` : "per hour",
@@ -32,13 +39,7 @@ export function EarningsTiles({ earnings }: EarningsTilesProps) {
   return (
     <div className="grid gap-4 sm:grid-cols-3">
       {tiles.map((tile) => (
-        <Card key={tile.label} className="gap-2">
-          <CardHeader>
-            <CardDescription>{tile.label}</CardDescription>
-            <CardTitle className="text-2xl font-semibold tracking-tight tabular-nums">{tile.value}</CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">{tile.meta}</CardContent>
-        </Card>
+        <StatCard key={tile.label} {...tile} />
       ))}
     </div>
   )

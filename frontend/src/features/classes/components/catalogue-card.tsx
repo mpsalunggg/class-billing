@@ -1,7 +1,9 @@
+import { IconTile } from "@/components/shared/icon-tile"
 import { Money } from "@/components/shared/money"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatHours } from "@/lib/format"
+import { toneFor } from "@/lib/tone"
 import { cn } from "@/lib/utils"
 import type { CatalogueClass } from "../api/classes.api"
 
@@ -17,9 +19,12 @@ export function CatalogueCard({ item, enrolled, onEnroll }: CatalogueCardProps) 
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="font-semibold">{item.name}</CardTitle>
-        <CardDescription>with {item.tutorName}</CardDescription>
+      <CardHeader className="flex items-center gap-3">
+        <IconTile label={item.name} tone={toneFor(item.name)} />
+        <div className="min-w-0 space-y-0.5">
+          <CardTitle className="font-semibold">{item.name}</CardTitle>
+          <CardDescription>with {item.tutorName}</CardDescription>
+        </div>
       </CardHeader>
 
       <CardContent className="flex-1 space-y-2">

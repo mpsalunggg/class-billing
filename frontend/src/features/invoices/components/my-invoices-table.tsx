@@ -1,12 +1,13 @@
 import { Money } from "@/components/shared/money"
 import { StatusBadge } from "@/components/shared/status-badge"
+import { Card } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatHours, formatWibDate } from "@/lib/format"
 import type { MyInvoice } from "../api/invoices.api"
 
 export function MyInvoicesTable({ invoices }: { invoices: MyInvoice[] }) {
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="gap-0 py-0">
       <Table>
         <TableHeader>
           <TableRow>
@@ -44,6 +45,6 @@ export function MyInvoicesTable({ invoices }: { invoices: MyInvoice[] }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   )
 }

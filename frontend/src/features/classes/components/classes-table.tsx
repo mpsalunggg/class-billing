@@ -2,13 +2,14 @@ import { Pencil } from "lucide-react"
 import { Money } from "@/components/shared/money"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatHours } from "@/lib/format"
 import type { ClassItem } from "../api/classes.api"
 
 export function ClassesTable({ classes, onEdit }: { classes: ClassItem[]; onEdit: (cls: ClassItem) => void }) {
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="gap-0 py-0">
       <Table>
         <TableHeader>
           <TableRow>
@@ -60,6 +61,6 @@ export function ClassesTable({ classes, onEdit }: { classes: ClassItem[]; onEdit
           })}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   )
 }

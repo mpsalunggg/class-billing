@@ -1,8 +1,11 @@
 import { HoursRemaining } from "@/components/shared/hours-remaining"
+import { IconTile } from "@/components/shared/icon-tile"
 import { StatusBadge } from "@/components/shared/status-badge"
 import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatHours } from "@/lib/format"
+import { toneFor } from "@/lib/tone"
 import type { Student, StudentEnrollment } from "../api/students.api"
 
 interface StudentsTableProps {
@@ -12,7 +15,7 @@ interface StudentsTableProps {
 
 export function StudentsTable({ students, onRenew }: StudentsTableProps) {
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="gap-0 py-0">
       <Table>
         <TableHeader>
           <TableRow>
@@ -61,15 +64,20 @@ export function StudentsTable({ students, onRenew }: StudentsTableProps) {
           )}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   )
 }
 
 function StudentCell({ student }: { student: Student }) {
   return (
     <TableCell className="pl-4">
-      <p className="font-medium">{student.fullName}</p>
-      <p className="text-xs text-muted-foreground">{student.email}</p>
+      <div className="flex items-center gap-3">
+        <IconTile label={student.fullName} tone={toneFor(student.fullName)} className="size-9 text-sm" />
+        <div>
+          <p className="font-medium">{student.fullName}</p>
+          <p className="text-xs text-muted-foreground">{student.email}</p>
+        </div>
+      </div>
     </TableCell>
   )
 }

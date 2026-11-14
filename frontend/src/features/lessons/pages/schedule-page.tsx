@@ -1,23 +1,26 @@
-import { CalendarDays, Plus } from "lucide-react"
+import { CalendarClock, CalendarDays, Plus } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useSearchParams } from "react-router"
 import { EmptyState } from "@/components/shared/empty-state"
 import { ErrorState } from "@/components/shared/error-state"
+import { HeroBanner } from "@/components/shared/hero-banner"
 import { PageHeader } from "@/components/shared/page-header"
 import { ReasonDialog } from "@/components/shared/reason-dialog"
 import { TableSkeleton } from "@/components/shared/table-skeleton"
 import { Button } from "@/components/ui/button"
+import { useAuth } from "@/features/auth"
 import { useClasses } from "@/features/classes"
 import type { Lesson } from "../api/lessons.api"
 import { MonthPicker } from "../components/month-picker"
 import { useCancelLesson, useLessons } from "../hooks/use-lessons"
 import { formatMonth, formatWibDate, formatWibRange, formatWibTime } from "@/lib/format"
-import { currentWibMonth, isMonth } from "@/lib/month"
+import { currentWibMonth, isMonth, wibMonthOf } from "@/lib/month"
 import { NextLessonCard } from "../components/next-lesson-card"
 import { ScheduleLessonDialog, type LessonRange } from "../components/schedule-lesson-dialog"
 import { TutorLessonsTable } from "../components/tutor-lessons-table"
 
 export function TutorSchedulePage() {
+  const { me } = useAuth()
   const [params, setParams] = useSearchParams()
   const requested = params.get("month")
   const month = isMonth(requested) ? requested : currentWibMonth()
@@ -57,11 +60,34 @@ export function TutorSchedulePage() {
     setClash({ range, message })
   }
 
+  const thisMonth = currentWibMonth()
+  const lessonsThisMonth = (allLessons.data ?? []).filter(
+    (lesson) => lesson.status === "scheduled" && wibMonthOf(lesson.startAt) === thisMonth,
+  ).length
+
   return (
     <div className="space-y-6">
+      <div className="grid gap-6 xl:grid-cols-3">
+        <HeroBanner
+          className={nextLesson ? "xl:col-span-2" : "xl:col-span-3"}
+          title={`Hi, ${me?.fullName.split(" ")[0] ?? "there"}`}
+          description="Your lessons and what's coming up. Times are in WIB (UTC+7)."
+          stats={[
+            {
+              icon: CalendarClock,
+              tone: "gold",
+              label: "Next lesson",
+              value: nextLesson ? `${formatWibDate(nextLesson.startAt)}, ${formatWibTime(nextLesson.startAt)}` : "Nothing scheduled",
+            },
+            { icon: CalendarDays, tone: "success", label: `Lessons in ${formatMonth(thisMonth)}`, value: String(lessonsThisMonth) },
+          ]}
+        />
+        {nextLesson && <NextLessonCard lesson={nextLesson} seatsTaken={nextClass?.seatsTaken} onCancel={setCancelling} />}
+      </div>
+
       <PageHeader
-        title="Schedule"
-        description="Your lessons, in WIB (UTC+7)."
+        title="Lessons"
+        description={formatMonth(month)}
         actions={
           <>
             <MonthPicker month={month} onChange={(next) => setParams({ month: next }, { replace: true })} />
@@ -77,9 +103,6 @@ export function TutorSchedulePage() {
         <ErrorState error={allLessons.error} onRetry={() => void allLessons.refetch()} />
       ) : (
         <>
-          {nextLesson && (
-            <NextLessonCard lesson={nextLesson} seatsTaken={nextClass?.seatsTaken} onCancel={setCancelling} />
-          )}
 
           {lessons.isPending ? (
             <TableSkeleton rows={6} />

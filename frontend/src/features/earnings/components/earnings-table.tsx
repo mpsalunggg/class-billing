@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge"
+import { Card } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatHours, formatIdr, formatMonth, formatWibDate, formatWibRange } from "@/lib/format"
 import type { EarningsLesson } from "../api/earnings.api"
@@ -14,7 +15,7 @@ export function EarningsTable({ lessons, earnedToDate }: EarningsTableProps) {
   const groups = groupByLogbook(lessons)
 
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="gap-0 py-0">
       <Table>
         <TableHeader>
           <TableRow>
@@ -43,7 +44,7 @@ export function EarningsTable({ lessons, earnedToDate }: EarningsTableProps) {
           </TableRow>
         </TableFooter>
       </Table>
-    </div>
+    </Card>
   )
 }
 

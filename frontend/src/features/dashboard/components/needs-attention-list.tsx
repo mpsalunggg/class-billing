@@ -1,6 +1,7 @@
 import { CheckCircle2, ClipboardList, Hourglass, Receipt, type LucideIcon } from "lucide-react"
 import { Fragment } from "react"
 import { Link } from "react-router"
+import { IconTile } from "@/components/shared/icon-tile"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -15,11 +16,13 @@ import {
 } from "@/components/ui/item"
 import { formatHours, formatIdr, formatMonth, formatWibDate } from "@/lib/format"
 import { ROUTES } from "@/lib/routes"
+import type { Tone } from "@/lib/tone"
 import type { AttentionItem } from "../api/dashboard.api"
 
 interface Row {
   key: string
   icon: LucideIcon
+  tone: Tone
   title: string
   detail: string
   action: string
@@ -32,6 +35,7 @@ function toRow(item: AttentionItem): Row {
       return {
         key: item.logbookId,
         icon: ClipboardList,
+        tone: "navy",
         title: `${formatMonth(item.month)} logbook submitted`,
         detail: `${item.className}, by ${item.tutorName}`,
         action: "Review",
@@ -41,6 +45,7 @@ function toRow(item: AttentionItem): Row {
       return {
         key: item.invoiceId,
         icon: Receipt,
+        tone: "gold",
         title: `${item.number} is unpaid`,
         detail: `${item.studentName}, ${formatIdr(item.amount)}, issued ${formatWibDate(item.issuedAt)}`,
         action: "Open",
@@ -50,6 +55,7 @@ function toRow(item: AttentionItem): Row {
       return {
         key: item.enrollmentId,
         icon: Hourglass,
+        tone: "destructive",
         title:
           item.hoursLeft > 0 ? `${item.studentName} has ${formatHours(item.hoursLeft)} left` : `${item.studentName} is out of hours`,
         detail: item.runsOutOn
@@ -83,8 +89,8 @@ export function NeedsAttentionList({ items }: { items: AttentionItem[] }) {
               <Fragment key={row.key}>
                 {index > 0 && <ItemSeparator className="my-0" />}
                 <Item>
-                  <ItemMedia className="size-9 rounded-full bg-muted text-muted-foreground">
-                    <row.icon className="size-4" aria-hidden />
+                  <ItemMedia>
+                    <IconTile icon={row.icon} tone={row.tone} />
                   </ItemMedia>
                   <ItemContent className="min-w-0">
                     <ItemTitle className="truncate">{row.title}</ItemTitle>

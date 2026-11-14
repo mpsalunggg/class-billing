@@ -31,10 +31,10 @@ export function AppNavbar({ me, homePath, roleLabel, pageLabel, onSignOut }: App
   return (
     <>
       {/* Desktop: light bar above the content. */}
-      <header className="sticky top-0 z-30 hidden h-16 items-center justify-between gap-4 border-b bg-background/85 px-6 backdrop-blur supports-backdrop-filter:bg-background/70 md:flex lg:px-8">
+      <header className="sticky top-0 z-30 hidden h-16 items-center justify-between gap-4 border-b bg-card/90 px-6 backdrop-blur supports-backdrop-filter:bg-card/80 md:flex lg:px-8">
         <div className="flex items-center gap-3">
           <SidebarTrigger className="-ml-1.5 text-muted-foreground" />
-          <Separator orientation="vertical" className="h-4" />
+          <Separator orientation="vertical" />
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
@@ -62,22 +62,20 @@ export function AppNavbar({ me, homePath, roleLabel, pageLabel, onSignOut }: App
             {today} WIB
           </span>
           <ThemeToggle />
-          <UserMenu me={me} onSignOut={onSignOut} />
+          <Separator orientation="vertical" className="mx-1 h-6" />
+          <UserMenu me={me} roleLabel={roleLabel} onSignOut={onSignOut} />
         </div>
       </header>
 
-      {/* Mobile: navy bar; the sidebar opens as a sheet. */}
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 bg-sidebar px-3 py-2.5 md:hidden">
+      {/* Mobile: the same white bar, compact; the sidebar opens as a sheet. */}
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b bg-card px-3 py-2 md:hidden">
         <div className="flex items-center gap-1">
-          <SidebarTrigger
-            size="icon"
-            className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-          />
-          <BrandLogo caption={pageLabel ?? roleLabel} logoClassName="h-8" />
+          <SidebarTrigger size="icon" className="text-muted-foreground" />
+          <BrandLogo caption={pageLabel ?? roleLabel} tone="dark" logoClassName="h-8" />
         </div>
         <div className="flex items-center gap-1">
-          <ThemeToggle className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground" />
-          <UserMenu me={me} onSignOut={onSignOut} tone="dark" />
+          <ThemeToggle />
+          <UserMenu me={me} roleLabel={roleLabel} onSignOut={onSignOut} />
         </div>
       </header>
     </>

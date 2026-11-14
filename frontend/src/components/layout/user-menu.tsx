@@ -9,7 +9,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { cn } from "@/lib/utils"
 import type { Me } from "@/types/api"
 
 function initials(name: string) {
@@ -22,23 +21,16 @@ function initials(name: string) {
 
 interface UserMenuProps {
   me: Me
+  roleLabel: string
   onSignOut: () => void
-  /** `light` on the surface navbar, `dark` on the navy mobile bar. */
-  tone?: "light" | "dark"
 }
 
-export function UserMenu({ me, onSignOut, tone = "light" }: UserMenuProps) {
-  const firstName = me.fullName.split(" ")[0]
+export function UserMenu({ me, roleLabel, onSignOut }: UserMenuProps) {
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className={cn(
-          "flex items-center gap-2 rounded-full py-1 pr-2 pl-1 text-sm font-medium transition-colors outline-none focus-visible:ring-2",
-          tone === "light"
-            ? "hover:bg-muted focus-visible:ring-ring"
-            : "text-sidebar-foreground hover:bg-sidebar-accent focus-visible:ring-sidebar-ring",
-        )}
+        className="flex items-center gap-2.5 rounded-lg py-1 pr-2 pl-1 text-left transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
         aria-label={`Account menu for ${me.fullName}`}
       >
         <Avatar className="size-8">
@@ -46,7 +38,10 @@ export function UserMenu({ me, onSignOut, tone = "light" }: UserMenuProps) {
             {initials(me.fullName)}
           </AvatarFallback>
         </Avatar>
-        <span className="hidden sm:inline">{firstName}</span>
+        <span className="hidden leading-tight sm:block">
+          <span className="block text-sm font-semibold">{me.fullName}</span>
+          <span className="block text-xs text-muted-foreground">{roleLabel}</span>
+        </span>
         <ChevronDown className="size-4 opacity-60" aria-hidden />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
