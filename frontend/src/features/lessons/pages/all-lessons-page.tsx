@@ -1,4 +1,3 @@
-import { CalendarDays } from "lucide-react"
 import { useState } from "react"
 import { useSearchParams } from "react-router"
 import { EmptyState } from "@/components/shared/empty-state"
@@ -36,7 +35,7 @@ export function AllLessonsPage() {
         <ErrorState error={lessons.error} onRetry={() => void lessons.refetch()} />
       ) : lessons.data.length === 0 ? (
         <EmptyState
-          icon={CalendarDays}
+          illustration="empty"
           title={`No lessons in ${formatMonth(month)}`}
           description="Tutors schedule lessons for their classes; they show up here."
         />

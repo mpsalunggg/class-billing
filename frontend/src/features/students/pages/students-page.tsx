@@ -1,4 +1,3 @@
-import { Users } from "lucide-react"
 import { useState } from "react"
 import { ConfirmDialog } from "@/components/shared/confirm-dialog"
 import { DataPagination } from "@/components/shared/data-pagination"
@@ -36,7 +35,7 @@ export function StudentsPage() {
       ) : students.data.items.length === 0 && students.data.meta.total > 0 ? (
         <PageOutOfRange onFirstPage={() => setPage(1)} />
       ) : students.data.items.length === 0 ? (
-        <EmptyState icon={Users} title="No students yet" />
+        <EmptyState illustration="empty" title="No students yet" />
       ) : (
         <div className="space-y-4">
           <StudentsTable

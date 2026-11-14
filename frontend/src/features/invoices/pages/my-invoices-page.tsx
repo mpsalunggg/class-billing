@@ -1,4 +1,3 @@
-import { Receipt } from "lucide-react"
 import { DataPagination } from "@/components/shared/data-pagination"
 import { EmptyState } from "@/components/shared/empty-state"
 import { ErrorState } from "@/components/shared/error-state"
@@ -27,7 +26,7 @@ export function MyInvoicesPage() {
       ) : invoices.data.items.length === 0 && invoices.data.meta.total > 0 ? (
         <PageOutOfRange onFirstPage={() => setPage(1)} />
       ) : invoices.data.items.length === 0 ? (
-        <EmptyState icon={Receipt} title="No invoices yet" description="You get one when you enroll in a class." />
+        <EmptyState illustration="empty" title="No invoices yet" description="You get one when you enroll in a class." />
       ) : (
         <div className="space-y-4">
           <MyInvoicesTable invoices={invoices.data.items} />

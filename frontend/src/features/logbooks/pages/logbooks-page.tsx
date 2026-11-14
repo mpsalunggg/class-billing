@@ -1,4 +1,3 @@
-import { ClipboardList } from "lucide-react"
 import { useSearchParams } from "react-router"
 import { DataPagination } from "@/components/shared/data-pagination"
 import { EmptyState } from "@/components/shared/empty-state"
@@ -57,7 +56,7 @@ export function LogbooksPage() {
         <PageOutOfRange onFirstPage={() => setPage(1)} />
       ) : logbooks.data.items.length === 0 ? (
         <EmptyState
-          icon={ClipboardList}
+          illustration="empty"
           title={filter === "submitted" ? "Nothing to review" : "No logbooks here"}
           description={filter === "submitted" ? "Submitted logbooks show up here for approval." : undefined}
         />

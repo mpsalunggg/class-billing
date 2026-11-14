@@ -1,4 +1,4 @@
-import { BookOpen, Plus } from "lucide-react"
+import { Plus } from "lucide-react"
 import { useState } from "react"
 import { EmptyState } from "@/components/shared/empty-state"
 import { ErrorState } from "@/components/shared/error-state"
@@ -36,7 +36,7 @@ export function ClassesPage() {
       ) : classes.isError ? (
         <ErrorState error={classes.error} onRetry={() => void classes.refetch()} />
       ) : classes.data.length === 0 ? (
-        <EmptyState icon={BookOpen} title="No classes yet" description="Create a class to start enrolling students." action={newClass} />
+        <EmptyState illustration="empty" title="No classes yet" description="Create a class to start enrolling students." action={newClass} />
       ) : (
         <ClassesTable classes={classes.data} onEdit={(cls) => setDialog({ open: true, editing: cls })} />
       )}

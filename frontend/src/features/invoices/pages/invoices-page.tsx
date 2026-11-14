@@ -1,4 +1,3 @@
-import { Receipt } from "lucide-react"
 import { useState } from "react"
 import { useSearchParams } from "react-router"
 import { ConfirmDialog } from "@/components/shared/confirm-dialog"
@@ -69,7 +68,7 @@ export function InvoicesPage() {
         <PageOutOfRange onFirstPage={() => setPage(1)} />
       ) : invoices.data.items.length === 0 ? (
         <EmptyState
-          icon={Receipt}
+          illustration="empty"
           title={filter === "all" ? "No invoices yet" : `No ${filter} invoices`}
           description="Invoices appear here when a student enrolls or you issue a renewal."
         />

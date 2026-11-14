@@ -110,7 +110,7 @@ export function TutorSchedulePage() {
             <ErrorState error={lessons.error} onRetry={() => void lessons.refetch()} />
           ) : lessons.data.length === 0 ? (
             <EmptyState
-              icon={CalendarDays}
+              illustration="empty"
               title={`No lessons in ${formatMonth(month)}`}
               description="Schedule a lesson and it shows up here."
             />

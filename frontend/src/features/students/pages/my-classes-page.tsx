@@ -55,7 +55,7 @@ export function MyClassesPage() {
         <ErrorState error={enrollments.error} onRetry={() => void enrollments.refetch()} />
       ) : mine.length === 0 ? (
         <EmptyState
-          icon={LayoutGrid}
+          illustration="empty"
           title="You're not in a class yet"
           description="Pick a class with open seats. Enrolling reserves your seat and gives you an invoice for one package."
           action={<Button render={<Link to={ROUTES.student.catalogue} />}>Find a class</Button>}

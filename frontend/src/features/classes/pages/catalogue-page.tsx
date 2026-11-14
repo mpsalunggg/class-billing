@@ -1,4 +1,3 @@
-import { LayoutGrid } from "lucide-react"
 import { useState } from "react"
 import { useNavigate } from "react-router"
 import { ConfirmDialog } from "@/components/shared/confirm-dialog"
@@ -39,7 +38,7 @@ export function CataloguePage() {
       ) : catalogue.isError ? (
         <ErrorState error={catalogue.error} onRetry={() => void catalogue.refetch()} />
       ) : catalogue.data.length === 0 ? (
-        <EmptyState icon={LayoutGrid} title="No classes yet" description="Classes appear here once the admin creates them." />
+        <EmptyState illustration="empty" title="No classes yet" description="Classes appear here once the admin creates them." />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {catalogue.data.map((item) => (

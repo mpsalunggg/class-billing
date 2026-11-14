@@ -1,4 +1,3 @@
-import { FileSearch } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "./empty-state"
 
@@ -6,7 +5,7 @@ import { EmptyState } from "./empty-state"
 export function PageOutOfRange({ onFirstPage }: { onFirstPage: () => void }) {
   return (
     <EmptyState
-      icon={FileSearch}
+      illustration="empty"
       title="Nothing on this page"
       description="The list is shorter than this page now."
       action={
