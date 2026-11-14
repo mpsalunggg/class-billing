@@ -4,6 +4,7 @@ import type { App } from 'supertest/types.js';
 import { createTestApp } from './helpers/app.js';
 import { signIn, type SeedAccount } from './helpers/auth.js';
 import { buildScenario, dbAs, SEED_CLASS_ID, type Scenario } from './helpers/scenario.js';
+import { resetDatabase } from './helpers/reset.js';
 
 // Runs top to bottom against one scenario: the order of the tests is the order
 // an admin would work in (review the dashboard, take payments, approve logbooks).
@@ -23,6 +24,7 @@ describe('Admin', () => {
   };
 
   beforeAll(async () => {
+    await resetDatabase();
     app = await createTestApp();
     scenario = await buildScenario();
   });
@@ -100,6 +102,38 @@ describe('Admin', () => {
     it('will not lower capacity below the students holding a seat', async () => {
       const res = await (await as('admin')).patch(`/classes/${SEED_CLASS_ID}`, { capacity: 1 }).expect(409);
       expect(res.body.error.code).toBe('capacity_below_enrolled');
+    });
+  });
+
+  describe('pagination', () => {
+    it('pages a list and reports the total', async () => {
+      const admin = await as('admin');
+      const first = await admin.get('/invoices?status=unpaid&pageSize=1').expect(200);
+      expect(first.body.data).toHaveLength(1);
+      expect(first.body.meta).toEqual({ page: 1, pageSize: 1, total: 2, totalPages: 2 });
+
+      const second = await admin.get('/invoices?status=unpaid&pageSize=1&page=2').expect(200);
+      expect(second.body.data).toHaveLength(1);
+      expect(second.body.data[0].id).not.toBe(first.body.data[0].id);
+    });
+
+    it('returns an empty page past the end, with the real total', async () => {
+      const res = await (await as('admin')).get('/invoices?status=unpaid&page=99').expect(200);
+      expect(res.body).toEqual({ data: [], meta: { page: 99, pageSize: 20, total: 2, totalPages: 1 } });
+    });
+
+    it('rejects a page or page size out of range', async () => {
+      const admin = await as('admin');
+      const tooBig = await admin.get('/invoices?pageSize=101').expect(400);
+      expect(tooBig.body.error.details).toHaveProperty('pageSize');
+      const zero = await admin.get('/students?page=0').expect(400);
+      expect(zero.body.error.details).toHaveProperty('page');
+    });
+
+    it.each(['/students', '/logbooks'])('pages %s, 20 rows by default', async (path) => {
+      const res = await (await as('admin')).get(path).expect(200);
+      expect(res.body.meta).toMatchObject({ page: 1, pageSize: 20 });
+      expect(res.body.meta.total).toBe(res.body.data.length);
     });
   });
 
