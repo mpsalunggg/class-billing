@@ -481,7 +481,7 @@ What happens to existing students is described in [DECISIONS.md](DECISIONS.md#2-
 
 ### `GET /lessons`
 
-**Admin:** all. **Tutor:** their classes. **Student:** classes they've paid for and still have hours in; otherwise an empty list.
+**Admin:** all. **Tutor:** their classes. **Student:** classes they've paid for and still have hours in. At 0 hours only the lessons described in an approved logbook come back (so that logbook keeps showing its entries); the upcoming schedule stays hidden until a renewal is paid.
 
 | Query | Values |
 |---|---|

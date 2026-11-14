@@ -212,7 +212,7 @@ Our rule of thumb: if breaking a rule would lose money or leak data, the databas
 | One entry per finished lesson | `UNIQUE (lesson_id)`, plus a trigger that checks the lesson has ended, isn't cancelled, and matches the logbook's class and month | Constraint + trigger |
 | Only admins approve; approved logbooks are read-only | `approve_logbook()` checks the role. A trigger blocks edits and deletes on approved logbooks and their entries. | Function + trigger |
 | Earnings counted once | `approve_logbook()` inserts into `tutor_earnings` with `ON CONFLICT (lesson_id) DO NOTHING`, using the rate at approval time | Function + `UNIQUE` |
-| Students see a class's schedule only after paying; tutors only their own classes | RLS on `lessons`, `enrollments`, `invoices` | RLS |
+| Students see a class's schedule only after paying, and only while they have hours left; tutors only their own classes | RLS on `lessons`, `enrollments`, `invoices`. At 0 hours a student still reads the lessons behind approved logbook entries (`private.in_approved_logbook`), so those logbooks stay complete. | RLS |
 | Students can browse classes before enrolling | `class_catalogue` view: name, tutor name, seats left, package hours and package price (`package_hours × student_rate`). No tutor rate, and tutors can't query it. | View |
 | Students can't see logbooks until approved | RLS returns only approved logbooks, and only for classes the student has paid for | RLS |
 | Only the admin and that tutor see earnings | RLS on `tutor_earnings` | RLS |
