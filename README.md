@@ -22,16 +22,16 @@ Use `pnpm run setup`, not `pnpm setup`: the latter is a built-in pnpm command.
 
 ## Seeded accounts
 
-Every account uses the password `password123`.
+The seed (`supabase/seed.sql`) creates these accounts, all with the password `password123`.
 
-| Role | Email | Name |
-|---|---|---|
-| Admin | `admin@stargeneration.test` | Nadia Putri |
-| Tutor | `tutor1@stargeneration.test` | Budi Santoso |
-| Tutor | `tutor2@stargeneration.test` | Sari Wulandari |
-| Student | `student1@stargeneration.test` | Ayu Lestari |
-| Student | `student2@stargeneration.test` | Rizky Pratama |
-| Student | `student3@stargeneration.test` | Dewi Anggraini |
+| Role | Email | Password | Name |
+|---|---|---|---|
+| Admin | `admin@stargeneration.test` | `password123` | Nadia Putri |
+| Tutor | `tutor1@stargeneration.test` | `password123` | Budi Santoso |
+| Tutor | `tutor2@stargeneration.test` | `password123` | Sari Wulandari |
+| Student | `student1@stargeneration.test` | `password123` | Ayu Lestari |
+| Student | `student2@stargeneration.test` | `password123` | Rizky Pratama |
+| Student | `student3@stargeneration.test` | `password123` | Dewi Anggraini |
 
 The seed has one class, "English Conversation Group A" (capacity 2, taught by Budi). A quick tour: enroll two students, see the third find the class full, mark an invoice paid as admin, then schedule a lesson and write its logbook as the tutor.
 
