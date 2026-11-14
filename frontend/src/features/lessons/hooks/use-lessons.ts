@@ -1,11 +1,12 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 import { queryKeys } from "@/lib/query-keys"
-import { lessonsApi } from "../api/lessons.api"
+import { lessonsApi, type ScheduleLessonInput } from "../api/lessons.api"
 
-export function useLessons(month: string) {
+/** Lessons of a month, or every lesson when no month is given. */
+export function useLessons(month?: string) {
   return useQuery({
-    queryKey: [...queryKeys.lessons, month],
+    queryKey: [...queryKeys.lessons, month ?? "all"],
     queryFn: () => lessonsApi.list(month),
     placeholderData: keepPreviousData,
   })
@@ -18,6 +19,19 @@ export function useCancelLesson() {
     onSuccess: () => {
       toast.success("Lesson cancelled")
       for (const queryKey of [queryKeys.lessons, queryKeys.dashboard, queryKeys.students]) {
+        void queryClient.invalidateQueries({ queryKey })
+      }
+    },
+  })
+}
+
+export function useScheduleLesson() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (input: ScheduleLessonInput) => lessonsApi.schedule(input),
+    onSuccess: () => {
+      toast.success("Lesson scheduled")
+      for (const queryKey of [queryKeys.lessons, queryKeys.classes]) {
         void queryClient.invalidateQueries({ queryKey })
       }
     },

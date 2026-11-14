@@ -2,14 +2,17 @@ import { Receipt } from "lucide-react"
 import { useState } from "react"
 import { useSearchParams } from "react-router"
 import { ConfirmDialog } from "@/components/shared/confirm-dialog"
+import { DataPagination } from "@/components/shared/data-pagination"
 import { EmptyState } from "@/components/shared/empty-state"
 import { ErrorState } from "@/components/shared/error-state"
 import { PageHeader } from "@/components/shared/page-header"
+import { PageOutOfRange } from "@/components/shared/page-out-of-range"
 import { ReasonDialog } from "@/components/shared/reason-dialog"
 import { TableSkeleton } from "@/components/shared/table-skeleton"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { formatIdr } from "@/lib/format"
 import { notifyError } from "@/lib/notify"
+import { usePageParam } from "@/lib/use-page-param"
 import type { Invoice } from "../api/invoices.api"
 import { InvoicesTable } from "../components/invoices-table"
 import { useInvoices, useMarkPaid, useVoidInvoice } from "../hooks/use-invoices"
@@ -31,7 +34,8 @@ export function InvoicesPage() {
   const [params, setParams] = useSearchParams()
   const status = params.get("status")
   const filter: Filter = isFilter(status) ? status : "all"
-  const invoices = useInvoices(filter === "all" ? undefined : filter)
+  const { page, setPage, hrefFor } = usePageParam()
+  const invoices = useInvoices({ page, status: filter === "all" ? undefined : filter })
 
   const markPaid = useMarkPaid()
   const voidInvoice = useVoidInvoice()
@@ -61,14 +65,19 @@ export function InvoicesPage() {
         <TableSkeleton />
       ) : invoices.isError ? (
         <ErrorState error={invoices.error} onRetry={() => void invoices.refetch()} />
-      ) : invoices.data.length === 0 ? (
+      ) : invoices.data.items.length === 0 && invoices.data.meta.total > 0 ? (
+        <PageOutOfRange onFirstPage={() => setPage(1)} />
+      ) : invoices.data.items.length === 0 ? (
         <EmptyState
           icon={Receipt}
           title={filter === "all" ? "No invoices yet" : `No ${filter} invoices`}
           description="Invoices appear here when a student enrolls or you issue a renewal."
         />
       ) : (
-        <InvoicesTable invoices={invoices.data} onMarkPaid={setPaying} onVoid={setVoiding} />
+        <div className="space-y-4">
+          <InvoicesTable invoices={invoices.data.items} onMarkPaid={setPaying} onVoid={setVoiding} />
+          <DataPagination meta={invoices.data.meta} hrefFor={hrefFor} onPageChange={setPage} />
+        </div>
       )}
 
       <ConfirmDialog

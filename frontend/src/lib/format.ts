@@ -40,6 +40,17 @@ export function formatWibRange(startIso: string, endIso: string): string {
   return `${formatWibTime(startIso)}–${formatWibTime(endIso)} WIB`
 }
 
+/** "2026-12" → "1 December 2026" */
+export function formatMonthStart(month: string): string {
+  const [year, m] = month.split("-").map(Number)
+  return new Date(Date.UTC(year, m - 1, 1)).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+}
+
 /** "2026-11" → "November 2026" */
 export function formatMonth(month: string): string {
   const [year, m] = month.split("-").map(Number)

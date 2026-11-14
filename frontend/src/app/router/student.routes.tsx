@@ -1,8 +1,11 @@
 import type { RouteObject } from "react-router"
-import { AppLayout } from "../layouts/app-layout"
-import { PlaceholderPage } from "../pages/placeholder-page"
-import { RequireRole } from "./guards/require-role"
+import { CataloguePage } from "@/features/classes"
+import { MyInvoicesPage } from "@/features/invoices"
+import { LogbookReaderPage } from "@/features/logbooks"
+import { MyClassesPage } from "@/features/students"
 import { ROUTES } from "@/lib/routes"
+import { AppLayout } from "../layouts/app-layout"
+import { RequireRole } from "./guards/require-role"
 
 export const studentRoutes: RouteObject = {
   path: ROUTES.student.home,
@@ -11,9 +14,10 @@ export const studentRoutes: RouteObject = {
     {
       element: <AppLayout />,
       children: [
-        { index: true, element: <PlaceholderPage /> },
-        { path: ROUTES.student.catalogue, element: <PlaceholderPage /> },
-        { path: ROUTES.student.invoices, element: <PlaceholderPage /> },
+        { index: true, element: <MyClassesPage /> },
+        { path: ROUTES.student.catalogue, element: <CataloguePage /> },
+        { path: ROUTES.student.invoices, element: <MyInvoicesPage /> },
+        { path: `${ROUTES.student.home}/logbooks/:logbookId`, element: <LogbookReaderPage /> },
       ],
     },
   ],

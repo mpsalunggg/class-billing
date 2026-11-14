@@ -2,6 +2,7 @@ import { ArrowLeft, CircleAlert, Lock } from "lucide-react"
 import { useState } from "react"
 import { Link, useParams } from "react-router"
 import { ConfirmDialog } from "@/components/shared/confirm-dialog"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { ErrorState } from "@/components/shared/error-state"
 import { PageHeader } from "@/components/shared/page-header"
 import { ReasonDialog } from "@/components/shared/reason-dialog"
@@ -56,16 +57,24 @@ export function LogbookReviewPage() {
       />
 
       {data.status === "approved" && (
-        <Notice icon={Lock}>Approved and read-only. Students who have paid for this class can read it.</Notice>
+        <Alert>
+          <Lock aria-hidden />
+          <AlertDescription>Approved and read-only. Students who have paid for this class can read it.</AlertDescription>
+        </Alert>
       )}
       {data.status === "changes_requested" && data.reviewNote && (
-        <Notice icon={CircleAlert}>Sent back to the tutor: "{data.reviewNote}"</Notice>
+        <Alert variant="warning">
+          <CircleAlert aria-hidden />
+          <AlertTitle>Sent back to the tutor</AlertTitle>
+          <AlertDescription>{data.reviewNote}</AlertDescription>
+        </Alert>
       )}
       {data.lessonsWithoutEntry && data.lessonsWithoutEntry.length > 0 && (
-        <Notice icon={CircleAlert}>
-          Lessons without an entry:{" "}
-          {data.lessonsWithoutEntry.map((lesson) => formatWibDate(lesson.startAt)).join("; ")}
-        </Notice>
+        <Alert>
+          <CircleAlert aria-hidden />
+          <AlertTitle>Lessons without an entry</AlertTitle>
+          <AlertDescription>{data.lessonsWithoutEntry.map((lesson) => formatWibDate(lesson.startAt)).join("; ")}</AlertDescription>
+        </Alert>
       )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
@@ -114,11 +123,3 @@ export function LogbookReviewPage() {
   )
 }
 
-function Notice({ icon: Icon, children }: { icon: typeof Lock; children: React.ReactNode }) {
-  return (
-    <div className="flex gap-2.5 rounded-md border bg-muted/50 p-3 text-sm">
-      <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
-      <p>{children}</p>
-    </div>
-  )
-}

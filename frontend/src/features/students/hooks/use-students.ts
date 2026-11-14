@@ -1,11 +1,19 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 import { formatIdr } from "@/lib/format"
 import { queryKeys } from "@/lib/query-keys"
 import { studentsApi } from "../api/students.api"
 
-export function useStudents() {
-  return useQuery({ queryKey: queryKeys.students, queryFn: studentsApi.list })
+export function useStudents(page: number) {
+  return useQuery({
+    queryKey: [...queryKeys.students, page],
+    queryFn: () => studentsApi.list(page),
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function useMyEnrollments() {
+  return useQuery({ queryKey: queryKeys.enrollments, queryFn: studentsApi.mine })
 }
 
 export function useRenewEnrollment() {

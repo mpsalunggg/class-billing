@@ -1,12 +1,21 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 import { queryKeys } from "@/lib/query-keys"
-import { type InvoiceStatus, invoicesApi } from "../api/invoices.api"
+import { type InvoiceListParams, invoicesApi } from "../api/invoices.api"
 
-export function useInvoices(status?: InvoiceStatus) {
+export function useInvoices(params: InvoiceListParams) {
   return useQuery({
-    queryKey: [...queryKeys.invoices, status ?? "all"],
-    queryFn: () => invoicesApi.list(status),
+    queryKey: [...queryKeys.invoices, "list", params],
+    queryFn: () => invoicesApi.list(params),
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function useMyInvoices(page: number) {
+  return useQuery({
+    queryKey: [...queryKeys.invoices, "mine", page],
+    queryFn: () => invoicesApi.mine(page),
+    placeholderData: keepPreviousData,
   })
 }
 

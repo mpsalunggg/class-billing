@@ -1,6 +1,8 @@
 import type { RouteObject } from "react-router"
+import { EarningsPage } from "@/features/earnings"
+import { TutorSchedulePage } from "@/features/lessons"
+import { LogbookEditorPage } from "@/features/logbooks"
 import { AppLayout } from "../layouts/app-layout"
-import { PlaceholderPage } from "../pages/placeholder-page"
 import { RequireRole } from "./guards/require-role"
 import { ROUTES } from "@/lib/routes"
 
@@ -11,9 +13,9 @@ export const tutorRoutes: RouteObject = {
     {
       element: <AppLayout />,
       children: [
-        { index: true, element: <PlaceholderPage /> },
-        { path: ROUTES.tutor.logbook, element: <PlaceholderPage /> },
-        { path: ROUTES.tutor.earnings, element: <PlaceholderPage /> },
+        { index: true, element: <TutorSchedulePage /> },
+        { path: ROUTES.tutor.logbook, element: <LogbookEditorPage /> },
+        { path: ROUTES.tutor.earnings, element: <EarningsPage /> },
       ],
     },
   ],

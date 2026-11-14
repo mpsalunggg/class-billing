@@ -20,6 +20,7 @@ export const ROUTES = {
     home: "/student",
     catalogue: "/student/catalogue",
     invoices: "/student/invoices",
+    logbook: (id: string) => `/student/logbooks/${id}`,
   },
 } as const
 

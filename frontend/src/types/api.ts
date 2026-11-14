@@ -10,6 +10,20 @@ export interface ApiErrorBody {
 
 export interface ApiSuccessBody<T> {
   data: T
+  meta?: PageMeta
+}
+
+export interface PageMeta {
+  page: number
+  pageSize: number
+  total: number
+  totalPages: number
+}
+
+/** One page of a paginated list (see "Pagination" in docs/API.md). */
+export interface Page<T> {
+  items: T[]
+  meta: PageMeta
 }
 
 export interface Me {

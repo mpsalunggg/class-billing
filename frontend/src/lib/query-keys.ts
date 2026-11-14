@@ -9,4 +9,6 @@ export const queryKeys = {
   invoices: ["invoices"],
   lessons: ["lessons"],
   logbooks: ["logbooks"],
+  earnings: ["earnings"],
+  enrollments: ["enrollments"],
 } as const
