@@ -42,8 +42,8 @@ identities as (
   join users u on u.id = a.id
   returning user_id
 )
-insert into public.profiles (id, full_name, role)
-select a.id, a.full_name, a.role
+insert into public.profiles (id, email, full_name, role)
+select a.id, a.email, a.full_name, a.role
 from accounts a
 join identities i on i.user_id = a.id;
 

@@ -243,14 +243,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "created_at": string,"full_name": string,"id": string,"role": Database["public"]['Enums']["app_role"]
+                    "created_at": string,"email": string,"full_name": string,"id": string,"role": Database["public"]['Enums']["app_role"]
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"full_name": string,"id": string,"role": Database["public"]['Enums']["app_role"]
+                    "created_at"?: string,"email": string,"full_name": string,"id": string,"role": Database["public"]['Enums']["app_role"]
                   }
                   Update: {
-                    "created_at"?: string,"full_name"?: string,"id"?: string,"role"?: Database["public"]['Enums']["app_role"]
+                    "created_at"?: string,"email"?: string,"full_name"?: string,"id"?: string,"role"?: Database["public"]['Enums']["app_role"]
                   }
                   Relationships: [
                     
@@ -350,6 +350,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"create_class":
+{ Args: { "p_capacity": number,"p_name": string,"p_package_hours": number,"p_student_rate": number,"p_tutor_id": string,"p_tutor_rate": number }; Returns: string
+                           },
 "create_renewal_invoice":
 { Args: { "p_enrollment_id": string }; Returns: {
               "amount": number | null,
@@ -440,6 +443,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"update_class":
+{ Args: { "p_capacity"?: number,"p_class_id": string,"p_name"?: string,"p_package_hours"?: number,"p_student_rate"?: number,"p_tutor_id"?: string,"p_tutor_rate"?: number }; Returns: string
+                           },
 "void_invoice":
 { Args: { "p_invoice_id": string,"p_reason": string }; Returns: {
               "amount": number | null,
