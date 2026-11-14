@@ -14,7 +14,7 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:status": "supabase status",
-    "db:types": "supabase gen types typescript --local > backend/src/supabase/database.types.ts"
+    "db:types": "supabase gen types typescript --local > backend/src/database/database.types.ts && cp backend/src/database/database.types.ts frontend/src/types/database.ts"
   },
   "devDependencies": {
     "supabase": "^3.1.0"
