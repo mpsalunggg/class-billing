@@ -5,8 +5,8 @@
 - [x] Root `package.json` + Supabase CLI (`setup`, `dev`, `db:reset`, `db:stop`)
 - [x] `supabase/config.toml`: sign-up off, unused services off
 - [x] `pnpm setup` writes `.env` files for frontend and backend
-- [ ] Migration: tables + enums
-- [ ] Constraints: unique enrollment, `end > start`, no tutor overlap, 1 logbook/class/month, 1 entry/lesson
+- [x] Migration: tables + enums
+- [x] Constraints: unique enrollment, `end > start`, no tutor overlap, 1 logbook/class/month, 1 entry/lesson
 - [ ] Functions: `enroll_in_class`, `mark_invoice_paid`, `void_invoice`, `create_renewal_invoice`, `submit_logbook`, `approve_logbook`, `request_changes`
 - [ ] Triggers: entry only for ended lesson, approved logbook read-only
 - [ ] Class edits: capacity not below enrolled, tutor change rejected on schedule clash
