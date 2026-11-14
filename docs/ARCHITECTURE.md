@@ -50,13 +50,14 @@ Supabase is made of about eight services: Postgres, Auth, the REST layer, an API
 
 Services we don't use (email testing, Storage, Realtime, Edge Functions, Analytics) are turned off in `config.toml`, so they don't start.
 
-The whole lifecycle is four commands:
+The whole lifecycle is four commands, plus one after a schema change:
 
 ```bash
 pnpm setup      # start the containers, run migrations + seed.sql, write .env files
 pnpm dev        # start frontend and backend
 pnpm db:reset   # drop everything and rebuild from migrations + seed
 pnpm db:stop    # stop the containers
+pnpm db:types   # regenerate backend/src/supabase/database.types.ts from the schema
 ```
 
 We chose this over a hosted Supabase project for three reasons. Nobody needs a Supabase account or a free project slot. The URL and keys are the same on every machine, so `.env` can be generated instead of copied by hand. And the database is always rebuilt from the SQL in the repo, so a reviewer runs exactly the schema we committed.

@@ -11,9 +11,9 @@
 - [x] Triggers: entry only for ended lesson, approved logbook read-only, lessons change only before start
 - [x] Class edits: capacity not below enrolled, tutor change rejected on schedule clash
 - [x] Views: `student_hour_balance` (counted from `paid_at`), `class_financials`, `class_catalogue`
-- [ ] RLS for every table
-- [ ] `seed.sql`: 1 admin, 2 tutors, 3 students, 1 class (capacity 2)
-- [ ] Generate TypeScript types
+- [x] RLS for every table
+- [x] `seed.sql`: 1 admin, 2 tutors, 3 students, 1 class (capacity 2)
+- [x] Generate TypeScript types
 
 ## 2. Auth & layout
 
