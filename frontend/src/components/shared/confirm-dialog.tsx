@@ -1,4 +1,3 @@
-import { Loader2 } from "lucide-react"
 import type { ReactNode } from "react"
 import {
   AlertDialog,
@@ -10,6 +9,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
 
 interface ConfirmDialogProps {
   open: boolean
@@ -32,7 +32,7 @@ export function ConfirmDialog({ open, onOpenChange, title, description, confirmL
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>Cancel</AlertDialogCancel>
           <Button onClick={onConfirm} disabled={pending}>
-            {pending && <Loader2 className="animate-spin" aria-hidden />}
+            {pending && <Spinner />}
             {confirmLabel}
           </Button>
         </AlertDialogFooter>

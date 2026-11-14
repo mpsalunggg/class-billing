@@ -1,7 +1,18 @@
 import type { LucideIcon } from "lucide-react"
-import { NavLink } from "react-router"
+import { NavLink, useLocation } from "react-router"
 import { BrandLogo } from "@/components/shared/brand-logo"
-import { cn } from "@/lib/utils"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from "@/components/ui/sidebar"
 
 export interface SidebarItem {
   label: string
@@ -14,39 +25,47 @@ export interface AppSidebarProps {
   /** The role's home path; matched exactly so it isn't active on every page. */
   homePath: string
   caption?: string
-  /** Closes the mobile sheet after a link is followed. */
-  onNavigate?: () => void
 }
 
-export function AppSidebar({ items, homePath, caption, onNavigate }: AppSidebarProps) {
+function isActive(pathname: string, to: string, homePath: string) {
+  const path = pathname.replace(/\/$/, "")
+  return to === homePath ? path === to : path === to || path.startsWith(`${to}/`)
+}
+
+export function AppSidebar({ items, homePath, caption }: AppSidebarProps) {
+  const { pathname } = useLocation()
+  const { isMobile, setOpenMobile } = useSidebar()
+
   return (
-    <div className="flex h-full flex-col gap-8 p-4">
-      <BrandLogo caption={caption} className="px-1 pt-1" />
+    <Sidebar>
+      <SidebarHeader className="p-5 pb-4">
+        <BrandLogo caption={caption} />
+      </SidebarHeader>
 
-      <nav aria-label="Main" className="flex flex-1 flex-col gap-0.5">
-        {items.map(({ label, to, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={to === homePath}
-            onClick={onNavigate}
-            className={({ isActive }) =>
-              cn(
-                "relative flex items-center gap-3 rounded-md py-2 pr-3 pl-4 text-sm font-medium transition-colors",
-                "focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:outline-none",
-                isActive
-                  ? "bg-sidebar-accent text-white before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-sidebar-primary"
-                  : "text-sidebar-foreground/75 hover:bg-sidebar-accent/60 hover:text-white",
-              )
-            }
-          >
-            <Icon className="size-4 shrink-0" aria-hidden />
-            {label}
-          </NavLink>
-        ))}
-      </nav>
+      <SidebarContent>
+        <SidebarGroup className="px-3">
+          <SidebarGroupContent>
+            <SidebarMenu className="gap-0.5">
+              {items.map(({ label, to, icon: Icon }) => (
+                <SidebarMenuItem key={to}>
+                  <SidebarMenuButton
+                    isActive={isActive(pathname, to, homePath)}
+                    render={<NavLink to={to} end={to === homePath} onClick={() => isMobile && setOpenMobile(false)} />}
+                    className="relative h-9 pl-4 font-medium text-sidebar-foreground/75 hover:text-sidebar-accent-foreground data-active:before:absolute data-active:before:inset-y-2 data-active:before:left-0 data-active:before:w-[3px] data-active:before:rounded-full data-active:before:bg-sidebar-primary"
+                  >
+                    <Icon aria-hidden />
+                    <span>{label}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
 
-      <p className="px-1 text-xs text-sidebar-foreground/45">PT. Generasi Bintang Cemerlang</p>
-    </div>
+      <SidebarFooter className="p-5">
+        <p className="text-xs text-sidebar-foreground/45">PT. Generasi Bintang Cemerlang</p>
+      </SidebarFooter>
+    </Sidebar>
   )
 }

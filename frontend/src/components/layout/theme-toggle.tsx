@@ -1,5 +1,6 @@
 import { Monitor, Moon, Sun } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useTheme, type Theme } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
@@ -12,16 +13,24 @@ export function ThemeToggle({ className }: { className?: string }) {
   const Icon = ICON[theme]
   const next = NEXT[theme]
 
+  const label = `Switch to ${LABEL[next]} theme`
+
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      className={cn("text-muted-foreground", className)}
-      onClick={() => setTheme(next)}
-      aria-label={`Switch to ${LABEL[next]} theme`}
-      title={`Switch to ${LABEL[next]} theme`}
-    >
-      <Icon />
-    </Button>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className={cn("text-muted-foreground", className)}
+            onClick={() => setTheme(next)}
+            aria-label={label}
+          />
+        }
+      >
+        <Icon />
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   )
 }

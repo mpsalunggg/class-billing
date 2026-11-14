@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router"
 import { AppNavbar } from "@/components/layout/app-navbar"
 import { AppSidebar } from "@/components/layout/app-sidebar"
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { useAuth } from "@/features/auth"
 import { ROLE_HOME } from "@/lib/routes"
 import { findNavItem, NAV_ITEMS, ROLE_LABEL } from "./nav-items"
@@ -10,29 +11,24 @@ export function AppLayout() {
   const { pathname } = useLocation()
   if (!me) return null
 
-  const items = NAV_ITEMS[me.role]
   const homePath = ROLE_HOME[me.role]
   const roleLabel = ROLE_LABEL[me.role]
 
   return (
-    <div className="min-h-svh lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <aside className="hidden bg-sidebar text-sidebar-foreground lg:sticky lg:top-0 lg:block lg:h-svh">
-        <AppSidebar items={items} homePath={homePath} caption={roleLabel} />
-      </aside>
-
-      <div className="flex min-w-0 flex-col">
+    <SidebarProvider>
+      <AppSidebar items={NAV_ITEMS[me.role]} homePath={homePath} caption={roleLabel} />
+      <SidebarInset className="min-w-0">
         <AppNavbar
           me={me}
-          items={items}
           homePath={homePath}
           roleLabel={roleLabel}
           pageLabel={findNavItem(pathname)?.label}
           onSignOut={signOut}
         />
-        <main className="w-full flex-1 px-5 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <div className="w-full flex-1 px-5 py-6 sm:px-6 lg:px-8 lg:py-8">
           <Outlet />
-        </main>
-      </div>
-    </div>
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
   )
 }

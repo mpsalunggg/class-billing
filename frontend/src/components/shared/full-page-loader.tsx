@@ -1,9 +1,9 @@
-import { Loader2 } from "lucide-react"
+import { Spinner } from "@/components/ui/spinner"
 
 export function FullPageLoader() {
   return (
     <div className="flex min-h-svh items-center justify-center text-muted-foreground">
-      <Loader2 className="size-6 animate-spin" aria-label="Loading" />
+      <Spinner className="size-6" />
     </div>
   )
 }

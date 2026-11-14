@@ -1,17 +1,18 @@
 import { Money } from "@/components/shared/money"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 import type { ClassProfit } from "../api/dashboard.api"
 
 export function ClassProfitabilityTable({ classes }: { classes: ClassProfit[] }) {
   return (
-    <section className="rounded-lg border bg-card" aria-labelledby="class-profitability">
-      <header className="border-b px-4 py-3">
-        <h2 id="class-profitability" className="font-semibold">
+    <Card className="gap-0 pb-0" aria-labelledby="class-profitability">
+      <CardHeader className="border-b">
+        <CardTitle id="class-profitability" className="font-semibold">
           Class profitability
-        </h2>
-        <p className="text-sm text-muted-foreground">All time, from paid invoices and approved logbooks.</p>
-      </header>
+        </CardTitle>
+        <CardDescription>All time, from paid invoices and approved logbooks.</CardDescription>
+      </CardHeader>
       <Table>
         <TableHeader>
           <TableRow>
@@ -41,6 +42,6 @@ export function ClassProfitabilityTable({ classes }: { classes: ClassProfit[] })
           ))}
         </TableBody>
       </Table>
-    </section>
+    </Card>
   )
 }

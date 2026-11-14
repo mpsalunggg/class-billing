@@ -1,3 +1,4 @@
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatHours, formatIdr } from "@/lib/format"
 import type { DashboardStats } from "../api/dashboard.api"
 
@@ -27,14 +28,16 @@ export function StatTiles({ stats }: { stats: DashboardStats }) {
   ]
 
   return (
-    <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {tiles.map((tile) => (
-        <div key={tile.label} className="rounded-lg border bg-card p-4">
-          <dt className="text-sm text-muted-foreground">{tile.label}</dt>
-          <dd className="mt-2 text-2xl font-semibold tracking-tight tabular-nums">{tile.value}</dd>
-          <dd className="mt-1 text-xs text-muted-foreground">{tile.meta}</dd>
-        </div>
+        <Card key={tile.label} className="gap-2">
+          <CardHeader>
+            <CardDescription>{tile.label}</CardDescription>
+            <CardTitle className="text-2xl font-semibold tracking-tight tabular-nums">{tile.value}</CardTitle>
+          </CardHeader>
+          <CardContent className="text-xs text-muted-foreground">{tile.meta}</CardContent>
+        </Card>
       ))}
-    </dl>
+    </div>
   )
 }

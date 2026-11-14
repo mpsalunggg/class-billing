@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Loader2 } from "lucide-react"
+import { Info } from "lucide-react"
 import { Controller, useForm, useWatch } from "react-hook-form"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -13,7 +14,9 @@ import {
 } from "@/components/ui/dialog"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Spinner } from "@/components/ui/spinner"
 import { ApiError } from "@/lib/api-client"
 import { formatIdr } from "@/lib/format"
 import { applyApiError } from "@/lib/forms"
@@ -134,18 +137,33 @@ function ClassForm({ editing, onDone }: { editing?: ClassItem; onDone: () => voi
             <FieldError errors={[errors.capacity]} />
           </Field>
           <Field data-invalid={Boolean(errors.packageHours)}>
-            <FieldLabel htmlFor="packageHours">Package size (hours)</FieldLabel>
-            <Input id="packageHours" type="number" min={0.5} step={0.5} aria-invalid={Boolean(errors.packageHours)} {...form.register("packageHours", number)} />
+            <FieldLabel htmlFor="packageHours">Package size</FieldLabel>
+            <InputGroup>
+              <InputGroupInput id="packageHours" type="number" min={0.5} step={0.5} aria-invalid={Boolean(errors.packageHours)} {...form.register("packageHours", number)} />
+              <InputGroupAddon align="inline-end">
+                <InputGroupText>hours</InputGroupText>
+              </InputGroupAddon>
+            </InputGroup>
             <FieldError errors={[errors.packageHours]} />
           </Field>
           <Field data-invalid={Boolean(errors.studentRate)}>
-            <FieldLabel htmlFor="studentRate">Student rate per hour (Rp)</FieldLabel>
-            <Input id="studentRate" type="number" min={0} step={1000} aria-invalid={Boolean(errors.studentRate)} {...form.register("studentRate", number)} />
+            <FieldLabel htmlFor="studentRate">Student rate per hour</FieldLabel>
+            <InputGroup>
+              <InputGroupAddon>
+                <InputGroupText>Rp</InputGroupText>
+              </InputGroupAddon>
+              <InputGroupInput id="studentRate" type="number" min={0} step={1000} aria-invalid={Boolean(errors.studentRate)} {...form.register("studentRate", number)} />
+            </InputGroup>
             <FieldError errors={[errors.studentRate]} />
           </Field>
           <Field data-invalid={Boolean(errors.tutorRate)}>
-            <FieldLabel htmlFor="tutorRate">Tutor rate per hour (Rp)</FieldLabel>
-            <Input id="tutorRate" type="number" min={0} step={1000} aria-invalid={Boolean(errors.tutorRate)} {...form.register("tutorRate", number)} />
+            <FieldLabel htmlFor="tutorRate">Tutor rate per hour</FieldLabel>
+            <InputGroup>
+              <InputGroupAddon>
+                <InputGroupText>Rp</InputGroupText>
+              </InputGroupAddon>
+              <InputGroupInput id="tutorRate" type="number" min={0} step={1000} aria-invalid={Boolean(errors.tutorRate)} {...form.register("tutorRate", number)} />
+            </InputGroup>
             <FieldError errors={[errors.tutorRate]} />
           </Field>
         </div>
@@ -155,17 +173,20 @@ function ClassForm({ editing, onDone }: { editing?: ClassItem; onDone: () => voi
         </p>
 
         {editing && (
-          <p className="rounded-md bg-muted p-3 text-sm text-muted-foreground">
-            Existing invoices keep the rate they were issued at; a new student rate applies to new invoices. A new tutor
-            rate applies to logbooks approved from now on, and a new tutor takes over upcoming lessons.
-          </p>
+          <Alert>
+            <Info aria-hidden />
+            <AlertDescription>
+              Existing invoices keep the rate they were issued at; a new student rate applies to new invoices. A new tutor
+              rate applies to logbooks approved from now on, and a new tutor takes over upcoming lessons.
+            </AlertDescription>
+          </Alert>
         )}
       </FieldGroup>
 
       <DialogFooter>
         <DialogClose render={<Button type="button" variant="outline" />}>Cancel</DialogClose>
         <Button type="submit" disabled={save.isPending}>
-          {save.isPending && <Loader2 className="animate-spin" aria-hidden />}
+          {save.isPending && <Spinner />}
           {editing ? "Save changes" : "Create class"}
         </Button>
       </DialogFooter>

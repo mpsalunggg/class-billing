@@ -1,6 +1,18 @@
 import { CheckCircle2, ClipboardList, Hourglass, Receipt, type LucideIcon } from "lucide-react"
+import { Fragment } from "react"
 import { Link } from "react-router"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemSeparator,
+  ItemTitle,
+} from "@/components/ui/item"
 import { formatHours, formatIdr, formatMonth, formatWibDate } from "@/lib/format"
 import { ROUTES } from "@/lib/routes"
 import type { AttentionItem } from "../api/dashboard.api"
@@ -51,37 +63,44 @@ function toRow(item: AttentionItem): Row {
 
 export function NeedsAttentionList({ items }: { items: AttentionItem[] }) {
   return (
-    <section className="rounded-lg border bg-card" aria-labelledby="needs-attention">
-      <header className="border-b px-4 py-3">
-        <h2 id="needs-attention" className="font-semibold">
+    <Card className="gap-0 py-0" aria-labelledby="needs-attention">
+      <CardHeader className="border-b py-4">
+        <CardTitle id="needs-attention" className="font-semibold">
           Needs your attention
-        </h2>
-        <p className="text-sm text-muted-foreground">Sorted by what blocks someone else.</p>
-      </header>
+        </CardTitle>
+        <CardDescription>Sorted by what blocks someone else.</CardDescription>
+      </CardHeader>
 
-      {items.length === 0 ? (
-        <p className="flex items-center gap-2 px-4 py-6 text-sm text-muted-foreground">
-          <CheckCircle2 className="size-4 text-success" aria-hidden />
-          Nothing is waiting on you.
-        </p>
-      ) : (
-        <ul className="divide-y">
-          {items.map(toRow).map((row) => (
-            <li key={row.key} className="flex items-center gap-3 px-4 py-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-                <row.icon className="size-4" aria-hidden />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">{row.title}</p>
-                <p className="truncate text-sm text-muted-foreground">{row.detail}</p>
-              </div>
-              <Button variant="outline" size="sm" render={<Link to={row.to} />}>
-                {row.action}
-              </Button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+      <CardContent className="px-1 py-1">
+        {items.length === 0 ? (
+          <p className="flex items-center gap-2 px-3 py-5 text-sm text-muted-foreground">
+            <CheckCircle2 className="size-4 text-success" aria-hidden />
+            Nothing is waiting on you.
+          </p>
+        ) : (
+          <ItemGroup className="gap-0">
+            {items.map(toRow).map((row, index) => (
+              <Fragment key={row.key}>
+                {index > 0 && <ItemSeparator className="my-0" />}
+                <Item>
+                  <ItemMedia className="size-9 rounded-full bg-muted text-muted-foreground">
+                    <row.icon className="size-4" aria-hidden />
+                  </ItemMedia>
+                  <ItemContent className="min-w-0">
+                    <ItemTitle className="truncate">{row.title}</ItemTitle>
+                    <ItemDescription className="truncate">{row.detail}</ItemDescription>
+                  </ItemContent>
+                  <ItemActions>
+                    <Button variant="outline" size="sm" render={<Link to={row.to} />}>
+                      {row.action}
+                    </Button>
+                  </ItemActions>
+                </Item>
+              </Fragment>
+            ))}
+          </ItemGroup>
+        )}
+      </CardContent>
+    </Card>
   )
 }
