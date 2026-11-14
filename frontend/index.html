@@ -5,6 +5,15 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Star Generation · Class Billing</title>
+    <script>
+      // Apply the saved theme before the app loads, so a dark page doesn't flash light.
+      try {
+        var theme = localStorage.getItem("class-billing:theme")
+        var dark = theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches)
+        if (dark) document.documentElement.classList.add("dark")
+        document.documentElement.style.colorScheme = dark ? "dark" : "light"
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

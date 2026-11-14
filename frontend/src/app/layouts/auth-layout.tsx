@@ -1,4 +1,5 @@
 import { Outlet } from "react-router"
+import { ThemeToggle } from "@/components/layout/theme-toggle"
 
 export function AuthLayout() {
   return (
@@ -6,7 +7,10 @@ export function AuthLayout() {
       <main className="flex w-full max-w-[22.5rem] flex-1 flex-col justify-center py-12">
         <Outlet />
       </main>
-      <footer className="py-6 text-xs text-muted-foreground">PT. Generasi Bintang Cemerlang</footer>
+      <footer className="flex items-center gap-3 py-4 text-xs text-muted-foreground">
+        PT. Generasi Bintang Cemerlang
+        <ThemeToggle />
+      </footer>
     </div>
   )
 }

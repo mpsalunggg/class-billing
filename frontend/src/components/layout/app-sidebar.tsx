@@ -2,8 +2,6 @@ import type { LucideIcon } from "lucide-react"
 import { NavLink } from "react-router"
 import { BrandLogo } from "@/components/shared/brand-logo"
 import { cn } from "@/lib/utils"
-import type { Me } from "@/types/api"
-import { UserMenu } from "./user-menu"
 
 export interface SidebarItem {
   label: string
@@ -12,17 +10,15 @@ export interface SidebarItem {
 }
 
 export interface AppSidebarProps {
-  me: Me
   items: SidebarItem[]
   /** The role's home path; matched exactly so it isn't active on every page. */
   homePath: string
   caption?: string
-  onSignOut: () => void
   /** Closes the mobile sheet after a link is followed. */
   onNavigate?: () => void
 }
 
-export function AppSidebar({ me, items, homePath, caption, onSignOut, onNavigate }: AppSidebarProps) {
+export function AppSidebar({ items, homePath, caption, onNavigate }: AppSidebarProps) {
   return (
     <div className="flex h-full flex-col gap-8 p-4">
       <BrandLogo caption={caption} className="px-1 pt-1" />
@@ -50,7 +46,7 @@ export function AppSidebar({ me, items, homePath, caption, onSignOut, onNavigate
         ))}
       </nav>
 
-      <UserMenu me={me} onSignOut={onSignOut} />
+      <p className="px-1 text-xs text-sidebar-foreground/45">PT. Generasi Bintang Cemerlang</p>
     </div>
   )
 }

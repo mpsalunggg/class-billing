@@ -99,6 +99,46 @@
     --sidebar-ring: var(--gold);
 }
 
+/* Dark: deep navy surfaces, Gold takes over as the primary action colour. */
+.dark {
+    --background: #141b2b;
+    --foreground: #e8ecf4;
+    --card: #1b2436;
+    --card-foreground: #e8ecf4;
+    --popover: #1f2a3f;
+    --popover-foreground: #e8ecf4;
+    --primary: var(--gold);
+    --primary-foreground: #1b2436;
+    --secondary: #243049;
+    --secondary-foreground: #e8ecf4;
+    --muted: #222c41;
+    --muted-foreground: #9aa3b5;
+    --accent: var(--gold);
+    --accent-foreground: #1b2436;
+    --success: #2fd36c;
+    --success-foreground: #0d1f14;
+    --warning: var(--gold);
+    --warning-foreground: #f6d867;
+    --destructive: #ff5a4d;
+    --border: rgb(255 255 255 / 0.08);
+    --input: rgb(255 255 255 / 0.14);
+    --ring: var(--gold);
+    --chart-1: var(--gold);
+    --chart-2: #8fa4cc;
+    --chart-3: #2fd36c;
+    --chart-4: #9aa3b5;
+    --chart-5: #3a4a6b;
+
+    --sidebar: #10162a;
+    --sidebar-foreground: #c9d1e0;
+    --sidebar-primary: var(--gold);
+    --sidebar-primary-foreground: #10162a;
+    --sidebar-accent: rgb(255 255 255 / 0.06);
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgb(255 255 255 / 0.08);
+    --sidebar-ring: var(--gold);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
