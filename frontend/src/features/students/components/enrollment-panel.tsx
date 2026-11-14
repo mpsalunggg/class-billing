@@ -58,12 +58,11 @@ export function EnrollmentPanel({ enrollment, upcoming, logbooks }: EnrollmentPa
               )}
             </div>
 
-            {!outOfHours && (
-              <div className="grid gap-6 md:grid-cols-2">
-                <UpcomingLessons lessons={upcoming} />
-                <ApprovedLogbooks logbooks={logbooks} />
-              </div>
-            )}
+            {/* At 0 hours the schedule is hidden, but approved logbooks stay readable (DECISIONS §3). */}
+            <div className="grid gap-6 md:grid-cols-2">
+              {!outOfHours && <UpcomingLessons lessons={upcoming} />}
+              <ApprovedLogbooks logbooks={logbooks} />
+            </div>
           </div>
         )}
       </CardContent>
@@ -93,7 +92,7 @@ function InvoiceNotice({ enrollment }: { enrollment: MyEnrollment }) {
         <CircleAlert aria-hidden />
         <AlertTitle>Your hours have run out</AlertTitle>
         <AlertDescription>
-          The schedule and logbooks are hidden until a renewal is paid.{" "}
+          The schedule is hidden until a renewal is paid; approved logbooks stay readable.{" "}
           {openInvoice
             ? `${openInvoice.number} (${formatIdr(openInvoice.amount)}) is waiting for payment.`
             : "Ask the admin for a renewal invoice."}
