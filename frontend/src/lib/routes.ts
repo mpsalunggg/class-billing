@@ -2,6 +2,7 @@ import type { Role } from "@/types/api"
 
 export const ROUTES = {
   login: "/login",
+  register: "/register",
   admin: {
     home: "/admin",
     classes: "/admin/classes",

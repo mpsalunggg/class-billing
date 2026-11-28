@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router"
-import { LoginPage } from "@/features/auth"
+import { LoginPage, RegisterPage } from "@/features/auth"
 import { AuthLayout } from "../layouts/auth-layout"
 import { ErrorPage } from "../pages/error-page"
 import { NotFoundPage } from "../pages/not-found-page"
@@ -17,7 +17,15 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <RequireGuest />,
-        children: [{ element: <AuthLayout />, children: [{ path: ROUTES.login, element: <LoginPage /> }] }],
+        children: [
+          {
+            element: <AuthLayout />,
+            children: [
+              { path: ROUTES.login, element: <LoginPage /> },
+              { path: ROUTES.register, element: <RegisterPage /> },
+            ],
+          },
+        ],
       },
       {
         element: <RequireAuth />,
