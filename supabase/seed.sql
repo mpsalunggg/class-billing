@@ -25,7 +25,7 @@ users as (
   select
     '00000000-0000-0000-0000-000000000000', a.id, 'authenticated', 'authenticated', a.email,
     extensions.crypt('password123', extensions.gen_salt('bf')), now(),
-    '{"provider": "email", "providers": ["email"]}', '{}', now(), now(),
+    '{"provider": "email", "providers": ["email"]}', jsonb_build_object('full_name', a.full_name), now(), now(),
     '', '', '', ''
   from accounts a
   returning id
